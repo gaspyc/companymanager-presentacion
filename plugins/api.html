@@ -147,7 +147,7 @@
             <div class="visual-block rules-grid">
                 <div class="rule"><i class="fas fa-clock" style="color:#fcd34d;"></i><div><strong>25 segundos</strong><span>Si el plugin no termina en ese tiempo, se corta y el comercio ve "No se pudo procesar el archivo de catalogo.".</span></div></div>
                 <div class="rule"><i class="fas fa-file-export" style="color:#6ee7b7;"></i><div><strong>Solo vuelve lo que devolvés</strong><span>El resultado viaja como JSON: tiene que ser serializable (textos, números, listas y diccionarios). Lo que imprimas no se muestra al comercio.</span></div></div>
-                <div class="rule"><i class="fas fa-user-secret" style="color:#c4b5fd;"></i><div><strong>Sin las credenciales del sistema</strong><span>El proceso arranca con un entorno recortado: no hereda contraseñas ni claves de la app. Lo que necesites conectar, lo trae tu código.</span></div></div>
+                <div class="rule"><i class="fas fa-user-secret" style="color:#c4b5fd;"></i><div><strong>Sin las credenciales del sistema</strong><span>El proceso arranca con un entorno vacío, sin red y sin poder escribir archivos ni lanzar procesos. Ve tu plugin, el SDK y el archivo que se importa (hasta 25 MiB), nada más.</span></div></div>
                 <div class="rule"><i class="fas fa-bug" style="color:#f87171;"></i><div><strong>Un error no rompe nada</strong><span>Si tu código lanza una excepción, la importación se cancela y el catálogo queda como estaba. El detalle queda en el registro de la plataforma.</span></div></div>
             </div>
         </div>
@@ -159,10 +159,10 @@
         <div class="slide-content-wide">
             <div class="text-block">
                 <h3 style="color: var(--kpi-orange);">Más allá de importar</h3>
-                <h2>Otras interfaces, todavía no abiertas a la comunidad</h2>
+                <h2>Precios ya se abre a la comunidad; los eventos, todavía no</h2>
             </div>
             <div class="visual-block split even">
-                <div class="rule plan" style="flex-direction:column;gap:8px;"><span class="plan-tag"><i class="fas fa-flask"></i> En prueba</span><strong>Plugins de precios</strong><span>Una clase que hereda de <code>BasePricingAdapter</code> e implementa <code>calculate_raw_prices(business_id, cart_items, store)</code>: recibe el carrito y devuelve los precios. Así funciona Mix &amp; Match. Uno de la comunidad corre aislado solo si la plataforma lo habilita.</span></div>
+                <div class="rule" style="flex-direction:column;gap:8px;"><span class="today-tag"><i class="fas fa-check"></i> Disponible</span><strong>Plugins de precios</strong><span>Una clase que hereda de <code>BasePricingAdapter</code> e implementa <code>calculate_raw_prices(business_id, cart_items, store)</code>, con <code>"role": "pricing"</code>. Así funciona Mix &amp; Match. Corre siempre aislado: recibe hasta 200 artículos y una copia de sus precios, sin conexión a la base.</span></div>
                 <div class="rule plan" style="flex-direction:column;gap:8px;"><span class="plan-tag"><i class="fas fa-map"></i> En el plan</span><strong>Eventos del sistema</strong><span>Que un plugin reaccione a una venta, a un cambio de stock o a un pedido nuevo. Hoy no existe una interfaz de eventos para plugins.</span></div>
             </div>
         </div>

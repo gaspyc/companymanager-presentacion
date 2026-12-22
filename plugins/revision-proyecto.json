@@ -1,7 +1,7 @@
 {
-  "reviewed_at": "2026-10-08",
-  "project_commit": "b017de0deef6ffe3284625776a8753f444913117",
-  "hashed_from": "commit",
+  "reviewed_at": "2026-12-22",
+  "project_commit": "9e8981d505fde84608498990233b01a7d899929f",
+  "hashed_from": "working_tree",
   "modules": [
     {
       "file": "index.html",
@@ -18,6 +18,7 @@
       "sources": [
         "companymanager/adapters/base.py",
         "companymanager/adapters/registry.py",
+        "companymanager/modules/system/marketplace/api/designs_router.py",
         "companymanager/modules/system/marketplace/domain/rules.py",
         "frontend/src/modules/features/settings/constants/branchSettingsCatalog.js"
       ]
@@ -33,6 +34,7 @@
         "frontend/src/modules/portals/plugins-store/components/MarketSideBar.vue",
         "frontend/src/modules/portals/plugins-store/components/PluginDetailPanel.vue",
         "frontend/src/modules/portals/plugins-store/composables/usePluginMarketplace.js",
+        "frontend/src/modules/portals/plugins-store/utils/pluginPrice.js",
         "frontend/src/modules/portals/plugins-store/views/Home.vue"
       ]
     },
@@ -46,6 +48,7 @@
         "frontend/src/modules/features/catalog/composables/useCatalogFileImport.js",
         "frontend/src/modules/features/settings/components/AdapterSelectorModal.vue",
         "frontend/src/modules/features/settings/components/AdapterSlot.vue",
+        "frontend/src/modules/features/settings/composables/usePluginRoleOptions.js",
         "frontend/src/modules/features/settings/constants/branchSettingsCatalog.js"
       ]
     },
@@ -56,6 +59,7 @@
       "sources": [
         "companymanager/modules/system/marketplace/application/plugins.py",
         "companymanager/modules/system/marketplace/infrastructure/loader.py",
+        "companymanager/modules/system/marketplace/infrastructure/plugin_zip.py",
         "companymanager/shared/uploads.py",
         "frontend/src/modules/portals/plugins-store/components/SubmissionDropZone.vue"
       ]
@@ -66,11 +70,12 @@
       "name": "Escribir el código",
       "sources": [
         "companymanager/adapters/base.py",
+        "companymanager/infrastructure/plugin_entry.py",
+        "companymanager/infrastructure/plugin_sandbox.py",
         "companymanager/modules/core/pricing/adapters/base.py",
+        "companymanager/modules/core/pricing/adapters/snapshot.py",
         "companymanager/modules/core/pricing/application/plugin_runtime.py",
-        "companymanager/modules/core/pricing/infrastructure/plugin_runner.py",
-        "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py",
-        "companymanager/modules/system/marketplace/infrastructure/runtime_runner.py"
+        "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py"
       ]
     },
     {
@@ -78,10 +83,11 @@
       "id": "sandbox",
       "name": "Seguridad y aislamiento",
       "sources": [
+        "companymanager/infrastructure/plugin_entry.py",
+        "companymanager/infrastructure/plugin_sandbox.py",
         "companymanager/modules/system/marketplace/infrastructure/loader.py",
         "companymanager/modules/system/marketplace/infrastructure/policy.py",
-        "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py",
-        "companymanager/modules/system/marketplace/infrastructure/runtime_runner.py"
+        "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py"
       ]
     },
     {
@@ -90,6 +96,7 @@
       "name": "Enviar a revisión",
       "sources": [
         "companymanager/modules/system/marketplace/api/router.py",
+        "companymanager/modules/system/marketplace/application/submission_limits.py",
         "companymanager/modules/system/marketplace/domain/rules.py",
         "frontend/src/modules/portals/plugins-store/components/ReviewQueueCard.vue",
         "frontend/src/modules/portals/plugins-store/components/SubmissionCard.vue",
@@ -118,40 +125,47 @@
         "companymanager/modules/system/marketplace/api/router.py",
         "companymanager/modules/system/marketplace/infrastructure/loader.py",
         "frontend/src/modules/portals/plugins-store/components/MarketCard.vue",
-        "frontend/src/modules/portals/plugins-store/components/PluginDetailPanel.vue"
+        "frontend/src/modules/portals/plugins-store/components/PluginDetailPanel.vue",
+        "frontend/src/modules/portals/plugins-store/utils/pluginPrice.js"
       ]
     }
   ],
   "source_sha256": {
-    "companymanager/adapters/base.py": "367cff2f4992d8ec2701b2a3bfbdf513e5c3069ac1b85fc1bd7299f160008a28",
-    "companymanager/adapters/registry.py": "13af72f29831212e1ab5b21a2bcb506d8f49f53cda79893c9d42dd4fe860e522",
-    "companymanager/modules/core/pricing/adapters/base.py": "70fdc5c70aa3f3680ad6527b908097d78fea82433961f8f5e10a4dc3af576d7f",
-    "companymanager/modules/core/pricing/application/plugin_runtime.py": "1651bb83d11869e634dc237695f1bcc347d86187692686cab637e265bb31797c",
-    "companymanager/modules/core/pricing/infrastructure/plugin_runner.py": "a8c7d484e2c68973f4c915455f431edb49ff3534c6ac5ee5a7e6e9815fe6410f",
-    "companymanager/modules/system/marketplace/api/router.py": "a3b029d163ab069974015c259ab6aeebee6574437f5d8e354de66eba20166e73",
-    "companymanager/modules/system/marketplace/application/adapter_access.py": "911c31a219002f6b87d954d763f049c3790a9afbc7477a5d541a1b13084261cf",
-    "companymanager/modules/system/marketplace/application/plugin_payloads.py": "c4b4de6d1b0877e2e1bb8cfe0ab3e9a5f7cb81b326fa8743a2d489ee6aa480a6",
-    "companymanager/modules/system/marketplace/application/plugins.py": "9e17de222ae9f0d76860bfa1b7149dd59db20b1418361f49a0d58d8a89d56d9e",
-    "companymanager/modules/system/marketplace/domain/rules.py": "58032f845d63352d5c2ca1a33708fdde26cf8b40b1c4726da6607598cef24a1f",
-    "companymanager/modules/system/marketplace/infrastructure/loader.py": "6650b7391b6d04c41ede70ef1bc24de38dcc58e0543b058bab1310df29deef84",
-    "companymanager/modules/system/marketplace/infrastructure/policy.py": "53d464a2ad36d2b019f48ebbadfaf6c1ba78ae6ad726c17ff7497d1ff7d573d4",
-    "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py": "37b0cbd42073d719c7107e9204a121d8a4fd9d89c462423728088f66d9db6b82",
-    "companymanager/modules/system/marketplace/infrastructure/runtime_runner.py": "a20e7cc8c9f719673a50cf0dc069055d555a271e5db75265759962da0ab7f9f6",
-    "companymanager/shared/uploads.py": "c9198d69dccf874d8d1e4cf7bbff40844c3fb48641f849a41c3ee1b1514dd863",
-    "frontend/src/modules/features/catalog/components/ImportModal.vue": "3f7d69bc562b0bf13736f057d3d8075cef67f5ae6f2d22ef4f417b7ad4ccf1ef",
-    "frontend/src/modules/features/catalog/composables/useCatalogFileImport.js": "cee493d0b4e60d1b49444cdf81346d88cce7e4062a4a2c6882c099a75c61c244",
-    "frontend/src/modules/features/settings/components/AdapterSelectorModal.vue": "f0be4200b8689b44dff2ef2b8695b3f899c6a9b418a2d8683675363135947c46",
-    "frontend/src/modules/features/settings/components/AdapterSlot.vue": "7ef35094e04a171316fc01f7bff82dca005fa359d962295cfc5e5bb701f3fbee",
-    "frontend/src/modules/features/settings/constants/branchSettingsCatalog.js": "066779cc92aa69d7102895c7289b16d579b546ca6848db6a3352bbf6c6edf4f8",
+    "companymanager/adapters/base.py": "c7e67f1cd35697b26b29e83771da8a4d26da8324a61e049dc16a9adb454a61f5",
+    "companymanager/adapters/registry.py": "e1dbef85af964ecf6e694fc4127e70c264ce04356b23f4a127a37500e214fe26",
+    "companymanager/infrastructure/plugin_entry.py": "aaf133057b46ab17a4377693fa3488cf4910717af43b717f456a4f93096aaafc",
+    "companymanager/infrastructure/plugin_sandbox.py": "b5c5d3e4c8cc804b03171cf77592a0d1e80df7f768043beca873f9d89df1a14f",
+    "companymanager/modules/core/pricing/adapters/base.py": "d511cb4d072a158790049b06c62eb68ab3d00ac3fe18c55f20c4ab134e8ee0e8",
+    "companymanager/modules/core/pricing/adapters/snapshot.py": "14d122643036410c67c7b2c6083a7c34d4be10bad9114127669139ae3b1d55d6",
+    "companymanager/modules/core/pricing/application/plugin_runtime.py": "1217ef8a179473e1591604be901b738fe957cd5d6ea72af6cf583e2574cb243c",
+    "companymanager/modules/system/marketplace/api/designs_router.py": "1890782330de7b43e0e7d84504a9c135adab262e8fdbb688c5df43bb0d9fb428",
+    "companymanager/modules/system/marketplace/api/router.py": "2e7273b97f9a7b4c57723e0fe76d33b8b11bbf6c8bc6aebd39b612cf36f51b3e",
+    "companymanager/modules/system/marketplace/application/adapter_access.py": "470221f66d722beee4d606ed68f845d18daa4e6c9cb2c29268a993b01abb9c3c",
+    "companymanager/modules/system/marketplace/application/plugin_payloads.py": "b4465cf0c2801c42a47f1c63f3d37cba6fa980e6d69dcc9af655c6994c80f7a2",
+    "companymanager/modules/system/marketplace/application/plugins.py": "d6dfd150f3900e214ed1a1e84f9e5b4e0627c1798954b30e296b1724ab22b650",
+    "companymanager/modules/system/marketplace/application/submission_limits.py": "5dd2d59438abdf4ef306a7059638c133b99812d8f646c350ce0a853263f122c2",
+    "companymanager/modules/system/marketplace/domain/rules.py": "8c96c4c061bb1d8812ccb26c8f13faef1c887a89d755b6f342998ccad0b53862",
+    "companymanager/modules/system/marketplace/infrastructure/loader.py": "05a0a13bffbc14202b6618767dd843006273e651eb5bf1eb7886c3e62e1e4293",
+    "companymanager/modules/system/marketplace/infrastructure/plugin_zip.py": "ac0044729de7f28d8279e5bdf4f552aa656e45772de8f1a8eaf94ac636edaf68",
+    "companymanager/modules/system/marketplace/infrastructure/policy.py": "27474b09b41ef430e0fabcadf462d0bcab526671bee958551eec39c455f58634",
+    "companymanager/modules/system/marketplace/infrastructure/runtime_executor.py": "2b90e89d6184237b13f4413ead44381e99f4341f7391368a7f6dc23f69648980",
+    "companymanager/shared/uploads.py": "80d4357306d9b8857fff6b5603ccfb418843179759ae44923641d8aae656123f",
+    "frontend/src/modules/features/catalog/components/ImportModal.vue": "14580647cfcc4fcdbee42d61f5045fef8caae91e0e35641457c9c3ea85f87db6",
+    "frontend/src/modules/features/catalog/composables/useCatalogFileImport.js": "dd4f58020bb7dd82e62d73d9260ebad3dc68ec9bb30b862fb1fb60e04f2a5374",
+    "frontend/src/modules/features/settings/components/AdapterSelectorModal.vue": "1ab31ca6fe8b34364fb6312e527688ad0a64dc6be64f29b1deaf141482ad6550",
+    "frontend/src/modules/features/settings/components/AdapterSlot.vue": "ab88573c67a97494529373a8545c0690372259f7c4e05798ec5c79d73fe9f940",
+    "frontend/src/modules/features/settings/composables/usePluginRoleOptions.js": "652275e6ca24f20ad375b44f7787d96830cdb59320af4d6e94f151003619a392",
+    "frontend/src/modules/features/settings/constants/branchSettingsCatalog.js": "eaa0270ef0899ff8e6c459520452e339bd332c1427bfd7af7f4c090247af1a32",
     "frontend/src/modules/portals/plugins-store/components/AdminUploadZone.vue": "a4ac7c117a503f9ff0ad67e7e51eeff6860758b0e23e759d89c3ebe6cfe32643",
-    "frontend/src/modules/portals/plugins-store/components/MarketCard.vue": "73691c83c7e4414aa746426ab6f47da1ff2f69c0feaa7dbdb8b3598b698c0a6f",
-    "frontend/src/modules/portals/plugins-store/components/MarketHero.vue": "ff4df9b204e1b6faa1683befafc09ac9f367fd82cdfaf68f22983d7394ce6b65",
-    "frontend/src/modules/portals/plugins-store/components/MarketSideBar.vue": "4464fe20e7b4dd039e31d3064cbe571671e2b46a44642ca436c8c0bbc5953229",
-    "frontend/src/modules/portals/plugins-store/components/PluginDetailPanel.vue": "b26185a77532c2dde74896caff4c8d5a759da018efe0b6f8c705dd38874dd6fa",
-    "frontend/src/modules/portals/plugins-store/components/ReviewQueueCard.vue": "f9377d4386d3c8c0a947d776f0741ae39cbd8f74e05a04fac4c5de80842a1327",
-    "frontend/src/modules/portals/plugins-store/components/SubmissionCard.vue": "fb4d26c5c5b17099d22bc3fcba0ca0295af5a84ce50fda3fa6d4c633eb7750de",
-    "frontend/src/modules/portals/plugins-store/components/SubmissionDropZone.vue": "8f9311525be20d61c87586e3889b0586572a0cadf16a93b434842a5fed613e7f",
-    "frontend/src/modules/portals/plugins-store/composables/usePluginMarketplace.js": "0966da41cbccffc8c14aff009a0fbf08cbd2397af36fbd696ac5421784100a29",
-    "frontend/src/modules/portals/plugins-store/views/Home.vue": "c3146912d8c78080567d9742b1fc7e2161e890a45906ca776e1b074f87e0fa0f"
+    "frontend/src/modules/portals/plugins-store/components/MarketCard.vue": "ecdd7c4990d4c77afc86d86c6cedcbfa612d8b8775ea66e25af7ba3fd4c4d1db",
+    "frontend/src/modules/portals/plugins-store/components/MarketHero.vue": "bc652d980e4a853e5594c680eae632aa43d4295fb214d65e4769fd639f08cf6a",
+    "frontend/src/modules/portals/plugins-store/components/MarketSideBar.vue": "4453d24ea3f690eab028674152cece86201d046d0e3247be6463617edb4141d8",
+    "frontend/src/modules/portals/plugins-store/components/PluginDetailPanel.vue": "77a5a149aef098b06c14dfde5bbd2b1433fea16c393ca84814c1f6a0c6c51741",
+    "frontend/src/modules/portals/plugins-store/components/ReviewQueueCard.vue": "55233989b1f1fe6ec9e9b2fb062beb6360c45cfe41816bc194edb2f1269bc204",
+    "frontend/src/modules/portals/plugins-store/components/SubmissionCard.vue": "aba5fb4a8756c3d92edbaec66b487fb0a90e799fe70753520443aba55148d3e6",
+    "frontend/src/modules/portals/plugins-store/components/SubmissionDropZone.vue": "3a5549f64cf03e441ba6da84885a2920fb320a5970f68a88ef0a6754cdfd9ede",
+    "frontend/src/modules/portals/plugins-store/composables/usePluginMarketplace.js": "1d45d23075d3e6999ab50885e3934ce8b598d9765fb46e2b84808dd89a89ff00",
+    "frontend/src/modules/portals/plugins-store/utils/pluginPrice.js": "be1dae0891cf5b09e72c5e2cd338f9a9e9e09affde77f111a8dad23ee44fa25b",
+    "frontend/src/modules/portals/plugins-store/views/Home.vue": "7728c978ecf0dc238a75281345e2165ded7d5e5fe63a17bb1074deacc07f9dbe"
   }
 }

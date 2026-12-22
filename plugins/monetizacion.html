@@ -67,7 +67,7 @@
                 <div class="fields">
                     <label>price <span style="font-weight:600;color:#64748b;">número, sin símbolo; sin el campo vale 0</span><input type="number" min="0" step="1" value="15000" data-p></label>
                     <label>currency <span style="font-weight:600;color:#64748b;">si falta, ARS</span><select data-c><option>ARS</option><option>USD</option></select></label>
-                    <label>is_subscription <span style="font-weight:600;color:#64748b;">se guarda; la tienda todavía no lo muestra</span><select data-s><option value="false">false</option><option value="true">true</option></select></label>
+                    <label>is_subscription <span style="font-weight:600;color:#64748b;">la tienda agrega "/mes" al precio</span><select data-s><option value="false">false</option><option value="true">true</option></select></label>
                     <pre class="code" data-json style="margin:0;"></pre>
                 </div>
                 <div>
@@ -149,11 +149,12 @@
             function render() {
                 const price = Math.max(0, Number(p.value) || 0);
                 root.querySelector('[data-json]').innerHTML = `{\n  <span class="k">"price"</span>: <span class="n">${price}</span>,\n  <span class="k">"currency"</span>: <span class="s">"${c.value}"</span>,\n  <span class="k">"is_subscription"</span>: <span class="n">${s.value}</span>\n}`;
-                root.querySelector('[data-tag]').textContent = price === 0 ? 'GRATIS' : `${c.value} ${price}`;
-                root.querySelector('[data-label]').textContent = price === 0 ? 'Gratis' : `${c.value} ${price}`;
+                const amt = `${c.value} ${price.toLocaleString('es-AR', { maximumFractionDigits: 2 })}${s.value === 'true' ? '/mes' : ''}`;
+                root.querySelector('[data-tag]').textContent = price === 0 ? 'GRATIS' : amt;
+                root.querySelector('[data-label]').textContent = price === 0 ? 'Gratis' : amt;
                 root.querySelector('[data-note]').innerHTML = price === 0
                     ? '<i class="fas fa-circle-info"></i><span>Gratis: "Obtener plugin" lo suma a la biblioteca.</span>'
-                    : `<i class="fas fa-circle-info"></i><span>Con precio también: "Obtener plugin" lo suma a la biblioteca sin cobrar. El precio es informativo${s.value === 'true' ? ', y la suscripción no se ve en ningún lado' : ''}.</span>`;
+                    : `<i class="fas fa-circle-info"></i><span>Con precio también: "Obtener plugin" lo suma a la biblioteca sin cobrar. El precio es informativo${s.value === 'true' ? ', y "/mes" no genera ningún débito' : ''}.</span>`;
             }
             root.addEventListener('input', render);
             root.addEventListener('change', render);
