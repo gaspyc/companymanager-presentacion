@@ -149,7 +149,7 @@
                 <div class="kind"><code>Producto específico</code><strong>Fija</strong><span>Un producto puntual. Ya viene cargado en el armador y no se elige.</span></div>
                 <div class="kind"><code>Elegí de la categoría</code><strong>Por categoría</strong><span>Cualquier producto de esa categoría, en la cantidad que pide la parte.</span></div>
                 <div class="kind"><code>Elegí de la marca</code><strong>Por marca</strong><span>Los productos de esa marca, agrupados por tipo en pliegues.</span></div>
-                <div class="kind"><code>Elegí de la línea</code><strong>Por línea</strong><span>Los productos de una línea, por ejemplo todos los aromas de "Soja".</span></div>
+                <div class="kind"><code>Elegí de la línea</code><strong>Por línea</strong><span>Los productos de una línea, por ejemplo todos los aromas de "Soja". También se puede pedir "Sin línea" (o sin marca, tipo o categoría).</span></div>
             </div>
 
             <div class="visual-block prices mt">
@@ -160,14 +160,14 @@
                 </div>
                 <div class="price-card">
                     <h4><i class="fas fa-percent" style="color:#fcd34d;"></i> Porcentaje de descuento</h4>
-                    <p>Se suman los precios de lista de lo elegido y se les descuenta el porcentaje. Elegir velas más caras sube el combo.</p>
+                    <p>Se suman los precios de lo elegido, cada uno con la escala que le toca por las unidades que lleva el combo, y se les descuenta el porcentaje. Elegir velas más caras sube el combo.</p>
                     <div class="calc">2 × $ 7.475 + 1 × $ 8.200 = $ 23.150<br>− 15 % = $ 19.678 por combo</div>
                 </div>
             </div>
 
             <div class="note warn mt">
                 <i class="fas fa-server"></i>
-                <span>El servidor <b>vuelve a calcular el precio del combo</b> con lo elegido al confirmar el pedido. Lo que mostró el navegador no decide el cobro.</span>
+                <span>El servidor <b>vuelve a calcular el precio del combo</b> con lo elegido al confirmar el pedido. Lo que mostró el navegador no decide el cobro. La escala sigue la estrategia de precios de la tienda; con "Tomar el precio de 1 unidad como referencia", cada producto cotiza a precio de una unidad.</span>
             </div>
         </div>
     </section>
@@ -197,6 +197,14 @@
                 <div class="rule">
                     <i class="fas fa-receipt" style="color:#c4b5fd;"></i>
                     <div><strong>En el resumen se ve lo elegido</strong><span>El renglón del combo lleva debajo lo que tiene adentro: "2x Vela de soja 200 g • 1x Difusor bambú 120 ml Lavanda".</span></div>
+                </div>
+                <div class="rule">
+                    <i class="fas fa-boxes-stacked" style="color:#f87171;"></i>
+                    <div><strong>El armador respeta el stock</strong><span>Lo agotado va al fondo y se marca, el "+" no deja pasarse de lo que hay y el combo no se confirma con algo que falta. En una tienda que toma pedidos sin stock no hay tope.</span></div>
+                </div>
+                <div class="rule">
+                    <i class="fas fa-font" style="color:#22d3ee;"></i>
+                    <div><strong>El nombre se arma solo</strong><span>Si la sede no le escribe uno, el combo toma el nombre de sus reglas y se actualiza cuando cambia el nombre de un producto. Las opciones no repiten el tipo y la marca del título.</span></div>
                 </div>
             </div>
         </div>

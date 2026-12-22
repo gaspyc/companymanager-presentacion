@@ -46,6 +46,8 @@
         .delivery-dropdown { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
         .delivery-option { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f1f5f9; background: white; padding: 8px 11px; font: 600 12.5px Urbanist, sans-serif; color: #334155; cursor: pointer; }
         .delivery-option:hover { background: #f0fdf4; }
+        .delivery-option.google-option { color: #64748b; font-weight: 600; }
+        .delivery-option.google-option strong { color: #2563eb; }
         .carrier-mode-switch { display: flex; gap: 6px; }
         .carrier-mode-switch button { flex: 1; border: 1px solid #cbd5e1; background: white; border-radius: 9px; padding: 8px; font: 800 12.5px Urbanist, sans-serif; color: #475569; cursor: pointer; display: flex; gap: 6px; justify-content: center; align-items: center; }
         .carrier-mode-switch button.active { border-color: #10b981; background: #ecfdf5; color: #047857; }
@@ -81,7 +83,7 @@
             <div class="cover text-block">
                 <h3 style="color: #6ee7b7;">Experiencia de compra</h3>
                 <h1><span>Finalizar</span> compra</h1>
-                <p>"Ver Pedido" abre una sola pantalla: a la izquierda el resumen, que todavía se puede corregir, y a la derecha cómo llega y cómo se paga. Al cliente se le pide un solo dato: su teléfono.</p>
+                <p>"Ver Pedido" abre una sola pantalla: a la izquierda el resumen, que todavía se puede corregir, y a la derecha cómo llega y cómo se paga. En el celular son dos pasos, el carrito y después el formulario, centrados en la pantalla. Al cliente se le pide un solo dato: su teléfono.</p>
             </div>
 
             <div class="visual-block flow">
@@ -156,15 +158,16 @@
             <div class="text-block">
                 <h3 style="color: #93c5fd;">Cómo llega</h3>
                 <h2>Sin dirección es retiro en el local; con dirección, un envío</h2>
-                <p>Probalo: elegí con quién llega y después una dirección de las sugerencias.</p>
+                <p>Probalo: escribí una dirección y elegí una sugerencia. Los servicios propios que llegan se comparan solos y arranca el más barato; los correos cotizan aparte.</p>
             </div>
 
             <div class="visual-block checkout-demo demo" data-delivery>
                 <div class="config">
                     <span class="shop-caption"><i class="fas fa-gear"></i> Lo que ofrece la sede</span>
-                    <label><input type="checkbox" data-opt="own" checked> Envío propio (hasta 10 km)</label>
+                    <label><input type="checkbox" data-opt="own" checked> Envío propio · por distancia (hasta 10 km)</label>
+                    <label><input type="checkbox" data-opt="flex" checked> Flex · por zona (Zona 1: Palermo)</label>
                     <label><input type="checkbox" data-opt="correo" checked> Correo Argentino (MiCorreo)</label>
-                    <label><input type="checkbox" data-opt="andreani"> Andreani (tarifa fija)</label>
+                    <label><input type="checkbox" data-opt="andreani"> Andreani (cuenta web)</label>
                 </div>
                 <div class="form-mock">
                     <div>
@@ -200,7 +203,7 @@
                 </div>
                 <div class="rule">
                     <i class="fas fa-tag" style="color:#34d399;"></i>
-                    <div><strong>Solo se ofrece un correo con precio</strong><span>Correo Argentino cotiza en vivo, y solo si la cuenta de MiCorreo está vinculada. Andreani y Paq.ar aparecen con la tarifa fija que cargó la sede.</span></div>
+                    <div><strong>Solo se ofrece un correo con precio</strong><span>Correo Argentino cotiza en vivo, y solo si la cuenta de MiCorreo está vinculada. Andreani también, con la cuenta web conectada; si no, aparece con la tarifa fija que cargó la sede, igual que Paq.ar.</span></div>
                 </div>
                 <div class="rule">
                     <i class="fas fa-boxes-stacked" style="color:#93c5fd;"></i>
@@ -292,59 +295,82 @@
             const root = document.querySelector('[data-delivery]');
             if (!root) return;
             const money = n => '$ ' + Math.round(n).toLocaleString('es-AR');
-            const BASE = 1500, PER_KM = 600, RADIUS = 10;
             const places = [
-                { label: 'Honduras 4800, Palermo, Ciudad Autónoma de Buenos Aires', km: 2.1, quote: 9800, packages: 1 },
-                { label: 'Av. Mitre 600, Avellaneda, Buenos Aires', km: 14.3, quote: 18400, packages: 2 },
+                { label: 'Honduras 4800, Palermo, Ciudad Autónoma de Buenos Aires', km: 2.1, zone: 'Zona 1', quote: 9800, andreani: 11200, packages: 1 },
+                { label: 'Av. Mitre 600, Avellaneda, Buenos Aires', km: 14.3, zone: null, quote: 18400, andreani: 19900, packages: 2 },
             ];
+            // Servicios propios: se conoce el precio sin red, así que se comparan.
+            // Los correos no: Andreani en vivo tiene tope por hora.
             const providers = {
-                own: { label: 'Envio propio', modes: ['D'] },
+                own: { label: 'Envío propio', own: true, charge: p => p.km <= 10 ? Math.round((1500 + p.km * 600) / 50) * 50 : null },
+                flex: { label: 'Flex', own: true, charge: p => p.zone ? 2200 : null },
                 correo: { label: 'Correo Argentino', modes: ['D', 'S'] },
                 andreani: { label: 'Andreani', modes: ['D'] },
             };
-            let provider = 'own', place = null, mode = 'D', typed = '';
+            let provider = null, chosenByHand = false, place = null, mode = 'D', typed = '', google = false;
             const input = root.querySelector('[data-address]');
             const select = root.querySelector('[data-provider]');
             const explain = root.querySelector('[data-explain]');
             const say = (icon, html, cls = '') => { explain.className = 'note ' + cls; explain.innerHTML = `<i class="fas ${icon}"></i><span>${html}</span>`; };
-            function enabled() { return Object.keys(providers).filter(k => root.querySelector(`[data-opt="${k}"]`).checked); }
-            function render() {
+            const enabled = () => Object.keys(providers).filter(k => root.querySelector(`[data-opt="${k}"]`).checked);
+            const label = k => providers[k].label + (k === 'flex' && place?.zone ? ' · ' + place.zone : '');
+            function offered() {
                 const opts = enabled();
-                if (!opts.includes(provider)) provider = opts[0] || 'own';
-                select.innerHTML = opts.map(k => `<option value="${k}" ${k === provider ? 'selected' : ''}>${providers[k].label}</option>`).join('');
+                if (!place) return opts;
+                return opts.filter(k => !providers[k].own || providers[k].charge(place) !== null);
+            }
+            function render() {
+                const opts = offered();
+                const ownReach = opts.filter(k => providers[k].own);
+                if (!opts.includes(provider) || !chosenByHand) {
+                    chosenByHand = chosenByHand && opts.includes(provider);
+                    if (!chosenByHand) provider = ownReach.length && place
+                        ? ownReach.reduce((a, b) => providers[b].charge(place) < providers[a].charge(place) ? b : a)
+                        : opts[0] || null;
+                }
+                select.innerHTML = opts.map(k => `<option value="${k}" ${k === provider ? 'selected' : ''}>${label(k)}</option>`).join('');
                 select.style.display = opts.length > 1 ? '' : 'none';
                 const lead = root.querySelector('[data-lead]');
                 lead.className = place ? 'fas fa-check-circle lead is-validated' : 'fas fa-search lead';
                 root.querySelector('[data-suggestions]').innerHTML = !place && typed.length >= 4
-                    ? places.map((p, i) => `<button type="button" class="delivery-option" data-place="${i}">${p.label}</button>`).join('') : '';
+                    ? places.map((p, i) => `<button type="button" class="delivery-option" data-place="${i}">${p.label}</button>`).join('')
+                      + '<button type="button" class="delivery-option google-option" data-google>¿No es ninguna de estas? <strong>Buscar con Google</strong></button>' : '';
                 const detail = root.querySelector('[data-detail]');
-                if (!opts.length) { detail.innerHTML = ''; say('fa-store', 'La sede no hace envíos: el campo de dirección no aparece y el pedido es para retirar.'); return; }
+                if (!enabled().length) { detail.innerHTML = ''; say('fa-store', 'La sede no hace envíos: el campo de dirección no aparece y el pedido es para retirar.'); return; }
                 if (!place) {
-                    detail.innerHTML = provider !== 'own' ? '<p class="delivery-hint">Seleccioná tu dirección para cotizar el envío.</p>' : '';
-                    say('fa-store', typed ? 'Elegí una de las sugerencias: escribir la dirección no alcanza para cotizar.' : 'Sin dirección elegida, el pedido es para retirar en el local. Escribí "Hond" para ver sugerencias.');
+                    detail.innerHTML = '<p class="delivery-hint">Seleccioná tu dirección para cotizar el envío.</p>';
+                    if (google) say('fa-magnifying-glass-location', 'Si OpenStreetMap no encuentra la puerta, se le pregunta una vez a Google. Para un correo, la dirección que nadie encuentra también se puede cargar a mano.');
+                    else say('fa-store', typed ? 'Elegí una de las sugerencias: el buscador solo ofrece puertas, con calle y altura. Escribirla no alcanza para cotizar.' : 'Sin dirección elegida, el pedido es para retirar en el local. Escribí "Hond" para ver sugerencias.');
                     return;
                 }
-                if (provider === 'own') {
-                    const cost = Math.round((BASE + place.km * PER_KM) / 50) * 50;
-                    const outside = place.km > RADIUS;
-                    detail.innerHTML = `<div class="delivery-meta"><span><i class="fas fa-motorcycle"></i> Envío estimado: ${money(cost)}</span><span class="delivery-distance">Distancia aprox.: ${place.km.toFixed(1)} km</span></div>${outside ? `<p class="delivery-warning">Esta dirección supera el radio máximo de ${RADIUS} km.</p>` : ''}`;
-                    say(outside ? 'fa-triangle-exclamation' : 'fa-motorcycle', outside ? 'Fuera del radio el pedido no se puede confirmar con envío propio. Un correo, en cambio, llega a todo el país.' : 'El envío propio cuesta un fijo más un importe por kilómetro en línea recta desde el local, redondeado a 50.', outside ? 'warn' : '');
-                    return;
-                }
+                if (!opts.length) { detail.innerHTML = ''; say('fa-triangle-exclamation', 'A esta dirección no llega ningún servicio de la sede.', 'warn'); return; }
                 const p = providers[provider];
-                const modeSwitch = p.modes.length > 1 ? `<div class="carrier-mode-switch" role="radiogroup" aria-label="Como recibis el pedido">${p.modes.map(m => `<button type="button" role="radio" aria-checked="${m === mode}" class="${m === mode ? 'active' : ''}" data-mode="${m}"><i class="fas ${m === 'S' ? 'fa-store' : 'fa-house'}"></i> ${m === 'S' ? 'Retiro en sucursal' : 'A domicilio'}</button>`).join('')}</div>` : '';
+                if (p.own) {
+                    const cost = p.charge(place);
+                    detail.innerHTML = `<div class="delivery-meta"><span><i class="fas fa-motorcycle"></i> Envío con ${label(provider)}: ${money(cost)}</span>${provider === 'own' ? `<span class="delivery-distance">Distancia aprox.: ${place.km.toFixed(1)} km</span>` : ''}</div>`;
+                    const others = ownReach.filter(k => k !== provider).map(k => `${label(k)} ${money(providers[k].charge(place))}`);
+                    say('fa-motorcycle', (chosenByHand ? 'Lo eligió el comprador, y se respeta mientras llegue.' : 'Arranca elegido el servicio propio más barato que llega.')
+                        + (others.length ? ` También llega ${others.join(', ')}.` : '')
+                        + (provider === 'own' ? ' Este cobra un fijo más un importe por kilómetro, redondeado a 50.' : ' Este cobra el precio de la zona donde cae la dirección.'));
+                    return;
+                }
                 if (!p.modes.includes(mode)) mode = 'D';
+                const modeSwitch = p.modes.length > 1 ? `<div class="carrier-mode-switch" role="radiogroup" aria-label="Como recibis el pedido">${p.modes.map(m => `<button type="button" role="radio" aria-checked="${m === mode}" class="${m === mode ? 'active' : ''}" data-mode="${m}"><i class="fas ${m === 'S' ? 'fa-store' : 'fa-house'}"></i> ${m === 'S' ? 'Retiro en sucursal' : 'A domicilio'}</button>`).join('')}</div>` : '';
                 const pickup = mode === 'S' ? '<select class="cm-input" aria-label="Sucursal donde retirás"><option>Sucursal Palermo — Av. Santa Fe 4500 (0.8 km)</option><option>Sucursal Colegiales — Federico Lacroze 2400 (1.9 km)</option></select>' : '';
-                const amount = provider === 'andreani' ? 12500 : (mode === 'S' ? place.quote - 2600 : place.quote);
+                const amount = provider === 'andreani' ? place.andreani : (mode === 'S' ? place.quote - 2600 : place.quote);
                 detail.innerHTML = `${modeSwitch}${pickup}<div class="delivery-meta"><span><i class="fas fa-truck"></i> Envío con ${p.label}: ${money(amount)}${place.packages > 1 ? ` (${place.packages} paquetes)` : ''}</span></div>`;
-                say('fa-truck', provider === 'andreani' ? 'Andreani no cotiza en vivo: se ofrece con la tarifa fija que la sede cargó para esa modalidad.' : (mode === 'S' ? 'Retiro en sucursal: las sucursales salen ordenadas por cercanía a la dirección elegida.' : `Correo Argentino cotiza en vivo con las cajas de la marca.${place.packages > 1 ? ' Este pedido no entra en una caja y va en dos paquetes.' : ''}`));
+                const noOwn = enabled().some(k => providers[k].own) && !ownReach.length ? 'Ningún servicio propio llega acá, así que arranca el primer correo. ' : '';
+                say('fa-truck', noOwn + (provider === 'andreani'
+                    ? 'Andreani cotiza en vivo con la cuenta web de la sede. Sin la cuenta, o si la consulta falla, queda la tarifa fija como respaldo.'
+                    : (mode === 'S' ? 'Retiro en sucursal: las sucursales salen ordenadas por cercanía a la dirección elegida.' : `Correo Argentino cotiza en vivo con las cajas de la marca.${place.packages > 1 ? ' Este pedido no entra en una caja y va en dos paquetes.' : ''}`)));
             }
-            input.addEventListener('input', () => { typed = input.value.trim(); place = null; render(); });
-            select.addEventListener('change', () => { provider = select.value; mode = 'D'; render(); });
+            input.addEventListener('input', () => { typed = input.value.trim(); place = null; google = false; render(); });
+            select.addEventListener('change', () => { provider = select.value; chosenByHand = true; mode = 'D'; render(); });
             root.addEventListener('change', e => { if (e.target.matches('[data-opt]')) render(); });
             root.addEventListener('click', e => {
                 const p = e.target.closest('[data-place]');
                 if (p) { place = places[Number(p.dataset.place)]; input.value = place.label; render(); return; }
+                if (e.target.closest('[data-google]')) { google = true; typed = ''; render(); return; }
                 const m = e.target.closest('[data-mode]');
                 if (m) { mode = m.dataset.mode; render(); }
             });

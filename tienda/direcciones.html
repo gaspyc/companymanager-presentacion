@@ -118,12 +118,12 @@
                 <table class="doors">
                     <thead><tr><th>Dirección</th><th>Para quién</th><th>Qué se ve</th></tr></thead>
                     <tbody>
-                        <tr><td><code>manageysell.com/store/lumen</code></td><td>Quien navega el shopping</td><td><b>Siempre la Tienda Clásica</b>, con la barra del shopping.</td></tr>
-                        <tr><td><code>manageysell.com/t/lumen</code></td><td>Quien llega por el enlace que compartió el comercio</td><td><b>El diseño asignado</b>, o la clásica si no hay, sin la barra del shopping. Las fichas de producto quedan bajo <code>/t/</code>.</td></tr>
-                        <tr><td><code>lumenvelas.com</code></td><td>La tienda en su dominio</td><td><b>El diseño asignado</b>, o la clásica si no hay, en la raíz del dominio.</td></tr>
+                        <tr><td><code>caumart.com/store/lumen</code></td><td>Quien navega el shopping</td><td><b>Siempre la Tienda Clásica</b>, con la barra del shopping.</td></tr>
+                        <tr><td><code>caumart.com/t/lumen</code></td><td>Quien llega por el enlace que compartió el comercio</td><td><b>El diseño asignado</b>, o la clásica si no hay, sin la barra del shopping. Las fichas de producto quedan bajo <code>/t/</code>.</td></tr>
+                        <tr><td><code>lumenvelas.com</code></td><td>La tienda en su dominio</td><td><b>El diseño asignado</b>, o la clásica si no hay, en la raíz del dominio. Las fichas también viven ahí: <code>/producto/&lt;sku&gt;</code>.</td></tr>
                         <tr><td><code>auralotion.com</code></td><td>El dominio de una marca con sedes</td><td><b>La página de la marca</b>, si la levantó. Si no, redirige a la primera sede: el dominio nunca queda en blanco.</td></tr>
                         <tr><td><code>auralotion.com/lanus</code></td><td>Una sede bajo el dominio de su marca</td><td><b>La tienda de esa sede.</b> Sin dominio de marca, la misma sede está en <code>/store/auralotion/sede/lanus</code>.</td></tr>
-                        <tr><td><code>manageysell.com/vitrina/1284</code></td><td>La pantalla dentro del local</td><td><b>La vitrina</b>: el catálogo rotando solo, sin controles.</td></tr>
+                        <tr><td><code>caumart.com/vitrina/1284</code></td><td>La pantalla dentro del local</td><td><b>La vitrina</b>: el catálogo rotando solo, sin controles.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -197,14 +197,14 @@
                 <div class="ladder" aria-live="polite">
                     <div class="rung" data-rung="brandDomain"><span class="rung-num">1</span><div><strong>El dominio de la marca</strong><code>auralotion.com/lanus</code></div><span class="rung-tag"></span></div>
                     <div class="rung" data-rung="ownDomain"><span class="rung-num">2</span><div><strong>El dominio propio de la tienda</strong><code>auralanus.com.ar/</code></div><span class="rung-tag"></span></div>
-                    <div class="rung" data-rung="design"><span class="rung-num">3</span><div><strong>El enlace propio, si tiene diseño</strong><code>manageysell.com/t/lanus</code></div><span class="rung-tag"></span></div>
-                    <div class="rung" data-rung="platform"><span class="rung-num">4</span><div><strong>La ruta de la plataforma</strong><code>manageysell.com/store/auralotion/sede/lanus</code></div><span class="rung-tag"></span></div>
+                    <div class="rung" data-rung="design"><span class="rung-num">3</span><div><strong>El enlace propio, si tiene diseño</strong><code>caumart.com/t/lanus</code></div><span class="rung-tag"></span></div>
+                    <div class="rung" data-rung="platform"><span class="rung-num">4</span><div><strong>La ruta de la plataforma</strong><code>caumart.com/store/auralotion/sede/lanus</code></div><span class="rung-tag"></span></div>
                 </div>
             </div>
 
             <div class="note mt">
                 <i class="fas fa-route"></i>
-                <span>Un dominio viejo de una sede, un QR impreso o un enlace al shopping <b>siguen funcionando</b>: solo declaran como oficial a la dirección que gana, y el mapa del sitio que leen los buscadores publica esa misma.</span>
+                <span>Un dominio viejo de una sede, un QR impreso o un enlace al shopping <b>siguen funcionando</b>: solo declaran como oficial a la dirección que gana, y el mapa del sitio que leen los buscadores publica esa misma. Dos puertas contestan un <b>301</b>: la otra variante del dominio (con o sin <code>www</code>) y <code>caumart.com/lumen</code>. <code>caumart.com/store/lumen</code> no redirige, a propósito: quien navega el shopping se queda en el shopping.</span>
             </div>
         </div>
     </section>
@@ -237,11 +237,11 @@
                 </div>
                 <div class="rule">
                     <i class="fas fa-heading" style="color:#93c5fd;"></i>
-                    <div><strong>En el enlace propio no se nombra al shopping</strong><span>Ni en el título de la pestaña ni en el ícono: es la tienda presentándose sola, igual que en un dominio propio.</span></div>
+                    <div><strong>En el enlace propio no se nombra al shopping</strong><span>Ni en el título de la pestaña ni en el ícono: es la tienda presentándose sola, igual que en un dominio propio, donde la pestaña también lleva el ícono de la tienda.</span></div>
                 </div>
                 <div class="rule">
                     <i class="fas fa-file-lines" style="color:#22d3ee;"></i>
-                    <div><strong>La ficha tiene una sola dirección oficial</strong><span>Se puede abrir desde <code>/t/</code>, pero la ficha de un producto declara como oficial la de <code>/store/…/product/…</code>, así las dos puertas no compiten.</span></div>
+                    <div><strong>La ficha tiene una sola dirección oficial</strong><span>Sin dominio, se puede abrir desde <code>/t/</code> pero declara como oficial la de <code>/store/…/product/…</code>. Con dominio, la oficial es la del dominio y la copia del shopping no nombra a CauMart.</span></div>
                 </div>
             </div>
         </div>

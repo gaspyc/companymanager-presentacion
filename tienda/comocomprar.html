@@ -220,7 +220,7 @@
                 let actions = [];
                 if (on('mp')) actions.push({ id: 'mp', label: 'Mercado Pago', name: 'Mercado Pago', cls: 'btn-mp', icon: 'fas fa-credit-card' });
                 if (on('wa')) actions.push({ id: 'wa', label: 'Enviar WhatsApp', name: 'WhatsApp', cls: 'btn-wa', icon: 'fab fa-whatsapp' });
-                if (on('transfer')) actions.push({ id: 'tr', label: 'Transferencia', name: 'transferencia', cls: 'btn-transfer', icon: 'fas fa-qrcode' });
+                if (on('transfer')) actions.push({ id: 'tr', label: 'Transferencia', name: 'transferencia', cls: 'btn-transfer', icon: 'fas fa-building-columns' });
                 if (!actions.length) actions = [{ id: 'wa', label: 'Enviar WhatsApp', name: 'WhatsApp', cls: 'btn-wa', icon: 'fab fa-whatsapp' }];
                 const names = actions.map(a => a.name);
                 const title = on('ship') ? 'Elegí cómo recibirlo y confirmá' : 'Confirmá el pedido';

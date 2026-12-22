@@ -24,6 +24,22 @@ Revisión: **7 de octubre de 2026**. Proyecto local: `CompanyManager`, commit `c
 
 - **`agenda.html` suma la diapositiva de los pases y su QR** (ahora son cinco). Se revisó contra el commit `a9541230` de `main`, donde "Activos" empezó a cargar los pases (`/users/me/passes`): antes la solapa decía "Sin suscripciones" a quien había comprado uno. El QR de la maqueta es uno real, generado con las opciones de `utils/qr.js` y el color del modal. La diapositiva dice que **nadie lo escanea**: ninguna pantalla del local lee `customer_pass`. Las huellas de sus cuatro fuentes son las de ese commit.
 
+## Revisión del 22 de diciembre de 2026
+
+Contra el commit `9e8981d5` de `main` (huellas tomadas del árbol de trabajo). Se recorrió el log desde el 7 de octubre y cada cambio se confirmó en el código o en su doc.
+
+- **`storefront.html`**: los diseños pasaron de siete a trece (Vitrina Contemporánea, Fábrica con Oficio, Fábrica Gran Formato, Distribuidora Técnica, Destinos y Estudio Profesional). Diapositiva nueva "Lo que vale para cualquier diseño": logo cuadrado o extendido, adorno sobre el logo, fotos y videos de la Galería, botón flotante de WhatsApp, marca en los productos y pie legal en franja o columna. Los dominios pasaron de `manageysell.com` a `caumart.com`.
+- **`direcciones.html`**: `caumart.com`; las fichas de una tienda con dominio propio viven en `/producto/<sku>`; los 301 (la variante con o sin `www` y `caumart.com/<slug>`) y que `/store/<slug>` no redirige, a propósito.
+- **`producto.html`**: diapositiva nueva "Lo que suma la ficha" (destacado y características, reseñas con foto que se pueden denunciar sin cuenta, "se suele llevar con", suscribirse, avisame cuando vuelva, compartir) y lo que lee Google: marca del fabricante, GTIN válido y devolución en 10 días.
+- **`catalogo.html`**: el orden por nombre compara los números por valor; los tres modos de separar las líneas promovidas en la portada.
+- **`carrito.html`**: el panel lateral que se edita, la cantidad que se escribe y el carrito arriba o al pie.
+- **`combobuilder.html`**: la escala por unidades del combo, "Sin línea", la estrategia de precio, el stock y el nombre que se arma solo.
+- **`checkout.html`, `pagos.html`, `comocomprar.html`**: proveedores de envío (propio, Flex, correo, Andreani), "Buscar con Google", la transferencia sin QR y la diapositiva de cupón, puntos, vale y cuenta corriente.
+- **`perfil.html`**: el promedio suma las reseñas de los productos (también las importadas; las ocultas no); la ubicación que se puede ocultar; el logo como lo eligió la sede.
+- **`login.html`**: la sesión que se renueva con el uso hasta 30 días, "Recordar sesión", y el borrado de la cuenta.
+- `ordenes`, `agenda`, `vitrina`, `politicas` y `appointments` no cambiaron de contenido: solo se renovaron sus huellas. Dos fuentes se mudaron (`StoreStars.vue` a `shared/storefront/`, `transfer_amount.py` a `shared/utils/`) y el manifiesto apunta a la ruta nueva.
+- Las dos cosas de "Lo que se dejó afuera" siguen igual en el código y siguen afuera.
+
 ## Lo que se dejó afuera a propósito
 
 Tres cosas que el código tiene pero no hacen lo que parece. No se presentan como si anduvieran:

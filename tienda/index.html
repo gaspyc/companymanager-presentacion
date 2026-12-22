@@ -173,7 +173,7 @@
             {
                 id: 'storefront',
                 name: 'Tienda Online',
-                desc: 'La cara pública de cada sede: siete diseños, qué cara se ve según por dónde entra el cliente, y por qué una tienda no cobra hasta estar publicada.',
+                desc: 'La cara pública de cada sede: trece diseños, lo que vale en cualquiera, qué cara se ve según por dónde entra el cliente, y por qué una tienda no cobra hasta estar publicada.',
                 file: 'storefront.html',
                 icon: 'fas fa-shopping-bag',
                 color: '#a855f7',
@@ -194,7 +194,7 @@
             {
                 id: 'perfil',
                 name: 'Perfil del Local',
-                desc: 'Banner, horario de hoy, WhatsApp y redes, las estrellas de quien compró y la postulación cuando la sede busca gente.',
+                desc: 'Banner, horario de hoy, WhatsApp y redes, las estrellas de quien compró (con las de sus productos) y la postulación cuando la sede busca gente.',
                 file: 'perfil.html',
                 icon: 'fas fa-store',
                 color: '#a855f7',
@@ -212,7 +212,7 @@
             {
                 id: 'producto',
                 name: 'Página de Producto',
-                desc: 'Variantes, escalas por cantidad, lo que la ley pide informar y el rótulo de los alimentos.',
+                desc: 'Variantes, escalas por cantidad, reseñas con foto, suscribirse y avisame cuando vuelva, lo que la ley pide informar y el rótulo de los alimentos.',
                 file: 'producto.html',
                 icon: 'fas fa-tag',
                 color: '#d946ef',
@@ -242,7 +242,7 @@
             {
                 id: 'combos',
                 name: 'Armador de Combos',
-                desc: 'Promos fijas o para elegir por categoría, marca o línea, con precio fijo o porcentaje de descuento.',
+                desc: 'Promos fijas o para elegir por categoría, marca o línea, con precio fijo o porcentaje de descuento, respetando el stock.',
                 file: 'combobuilder.html',
                 icon: 'fas fa-fire',
                 color: '#f59e0b',
@@ -260,7 +260,7 @@
             {
                 id: 'pagos',
                 name: 'Medios de Pago',
-                desc: 'Mercado Pago, WhatsApp, pagar en el local con seña, y la transferencia que se confirma sola por sus centavos.',
+                desc: 'Mercado Pago, WhatsApp, pagar en el local con seña, y la transferencia que se confirma sola por sus centavos; cupón, puntos, vale y cuenta corriente.',
                 file: 'pagos.html',
                 icon: 'fas fa-credit-card',
                 color: '#3b82f6',
@@ -281,7 +281,7 @@
             {
                 id: 'auth',
                 name: 'Acceso del Cliente',
-                desc: 'Ingresar o crear la cuenta, Google, la validación del correo y cuándo la tienda la pide.',
+                desc: 'Ingresar o crear la cuenta, Google, la validación del correo cuándo la tienda la pide, cuánto dura la sesión y cómo se borra la cuenta.',
                 file: 'login.html',
                 icon: 'fas fa-user-lock',
                 color: '#06b6d4',
@@ -326,7 +326,7 @@
             },
         ];
 
-        const PROGRESS_KEY = 'tienda_20261007_visited_';
+        const PROGRESS_KEY = 'tienda_20261222_visited_';
         function readProgress(id) { try { return localStorage.getItem(PROGRESS_KEY + id); } catch { return null; } }
 
         function renderModules() {
