@@ -282,7 +282,7 @@
 
     <div class="presentation-controls">
         <button class="ctrl-btn" id="btnPrev" aria-label="Diapositiva anterior"><i class="fas fa-chevron-left"></i></button>
-        <span class="slide-indicator" id="slideCounter">1 / 6</span>
+        <span class="slide-indicator" id="slideCounter">1 / 7</span>
         <button class="ctrl-btn" id="btnNext" aria-label="Diapositiva siguiente"><i class="fas fa-chevron-right"></i></button>
     </div>
 
@@ -294,7 +294,7 @@
             <div class="cover text-block">
                 <h3 style="color: var(--kpi-blue);">Apartado de Marca</h3>
                 <h1><span>Red</span></h1>
-                <p>Todas las sedes en una sola tabla, medidas en el mismo período: cuánto facturaron, cuánto les quedó, qué tienen trabado y quién puede tocar el catálogo de la marca. La que más preocupa va arriba.</p>
+                <p>Todas las sedes en una sola tabla, medidas en el mismo período: cuánto facturaron, cuánto les quedó, qué tienen trabado y quién puede tocar el catálogo de la marca. La que más preocupa va arriba. Al costado, si la marca lo prende, los cupones de una sede valen en todas.</p>
             </div>
 
             <div class="visual-block four-row">
@@ -482,7 +482,48 @@
         </div>
     </section>
 
-    <!-- SLIDE 6: NAVEGACIÓN -->
+    <!-- SLIDE 6: CUPONES EN LA RED -->
+    <section class="slide">
+        <div class="glow-green"></div>
+        <div class="slide-content-wide">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-green);">Cupones en la red</h3>
+                <h2>Un cupón de una sede, usado en otra</h2>
+                <p>Un widget al costado de la tabla. Probalo: prendelo y anotá el pago de lo que se deben.</p>
+            </div>
+
+            <div class="visual-block rv-split demo" data-cupones>
+                <div class="signals">
+                    <h4>Cupones en la red</h4>
+                    <small>Un cupón de una sede, usado en otra</small>
+                    <label style="display:flex; align-items:center; gap:10px; margin:12px 0 10px; font-weight:800; font-size:.9rem; cursor:pointer;">
+                        <input type="checkbox" data-cup-toggle style="width:18px; height:18px; accent-color:#10b981;">
+                        <span>Los cupones valen en todas las sedes</span>
+                    </label>
+                    <div data-cup-list></div>
+                </div>
+
+                <div class="stack">
+                    <div class="order">
+                        <div class="ord"><b>1</b><strong><i class="fas fa-ticket" style="color:#6ee7b7;"></i> Se cobra donde se usa</strong><span>Sede Norte vendió el cupón y Sede Centro lo cobró: Centro anota esa parte a su favor y Norte le queda debiendo lo mismo, ahora a Centro.</span></div>
+                        <div class="ord"><b>2</b><strong><i class="fas fa-scale-balanced" style="color:#93c5fd;"></i> Una fila por par de sedes</strong><span>Lo que se deben las dos se compensa en una sola fila, y lo pagado de más pasa a ser deuda del otro sentido.</span></div>
+                        <div class="ord"><b>3</b><strong><i class="fas fa-money-bill-transfer" style="color:#fcd34d;"></i> "Anotar pago"</strong><span>Mueve la plata en las dos tesorerías, por transferencia o en efectivo. Repetir el mismo intento no la anota dos veces.</span></div>
+                        <div class="ord"><b>+</b><strong><i class="fas fa-crown" style="color:#c084fc;"></i> Lo prende la marca</strong><span>Es una decisión de toda la red, así que el interruptor está en Red y no en cada sede. En pantalla se llaman cupones; antes eran vales de regalo.</span></div>
+                    </div>
+                    <div class="note">
+                        <i class="fas fa-power-off"></i>
+                        <span><b>Apagado, cada cupón vale solo donde se vendió</b>, como siempre. Cancelar el pedido devuelve todo: el saldo del cupón y la deuda entre sedes.</span>
+                    </div>
+                    <div class="note purple">
+                        <i class="fas fa-lock"></i>
+                        <span>Una sede ve lo suyo y lo de su marca, no lo de sus hermanas: encontrar el cupón de otra sede y moverle el saldo lo hace la base, que comprueba que las dos sean de la misma marca y que la red esté prendida.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: NAVEGACIÓN -->
     <section class="slide">
         <div class="glow-purple" style="left: 50%; transform: translateX(-50%); top: -300px; width: 800px; height: 800px;"></div>
         <div class="slide-content-wide" style="align-items: center;">
@@ -627,6 +668,30 @@
             function renderAll() { renderBoard(); renderCompare(); }
             selected.add(4);
             renderAll();
+        })();
+
+        // Diapositiva 6: cupones en la red.
+        (() => {
+            const root = document.querySelector('[data-cupones]');
+            if (!root) return;
+            const fmt = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+            let enabled = false;
+            let paid = 0;
+            const ROW = { debtor: 'Sede Norte', creditor: 'Sede Centro', used: 58000 };
+            function draw() {
+                const list = root.querySelector('[data-cup-list]');
+                if (!enabled) { list.innerHTML = '<p style="font-size:.82rem; margin:0;">Apagado: cada cupón vale solo donde se vendió.</p>'; return; }
+                const pending = ROW.used - paid;
+                list.innerHTML = `<div class="sig ${pending > 0 ? 'info' : 'ok'}" style="display:block;">
+                    <div style="font-size:.86rem;"><b>${ROW.debtor}</b> le debe a <b>${ROW.creditor}</b></div>
+                    <div style="font-size:1.2rem; font-weight:900; margin:4px 0;">${fmt(pending)}</div>
+                    <small>Cobrado ${fmt(ROW.used)} · pagado ${fmt(paid)}</small>
+                    ${pending > 0 ? '<div style="margin-top:8px;"><button type="button" data-cup-pay style="background:#10b981; color:white; border:0; border-radius:8px; padding:6px 12px; font:inherit; font-weight:800; cursor:pointer;">Anotar pago</button></div>' : ''}
+                </div>`;
+            }
+            root.addEventListener('change', e => { if (e.target.matches('[data-cup-toggle]')) { enabled = e.target.checked; draw(); } });
+            root.addEventListener('click', e => { if (e.target.closest('[data-cup-pay]')) { paid = ROW.used; draw(); } });
+            draw();
         })();
 
         // Navegación entre diapositivas.

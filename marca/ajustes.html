@@ -267,7 +267,7 @@
 
     <div class="presentation-controls">
         <button class="ctrl-btn" id="btnPrev" aria-label="Diapositiva anterior"><i class="fas fa-chevron-left"></i></button>
-        <span class="slide-indicator" id="slideCounter">1 / 6</span>
+        <span class="slide-indicator" id="slideCounter">1 / 7</span>
         <button class="ctrl-btn" id="btnNext" aria-label="Diapositiva siguiente"><i class="fas fa-chevron-right"></i></button>
     </div>
 
@@ -279,14 +279,14 @@
             <div class="cover text-block">
                 <h3 style="color: #2dd4bf;">Apartado de Marca</h3>
                 <h1>Ajustes de <span>Marca</span></h1>
-                <p>Lo que la marca declara una vez para toda la red: quién es, con qué contribuyente factura cada sede, bajo qué condiciones vende y cómo se ve su página. Se abre desde el engranaje "Configuración" al pie de la barra.</p>
+                <p>Lo que la marca declara una vez para toda la red: quién es, bajo qué condiciones vende y con qué IA trabaja. Se abre desde el engranaje "Configuración" al pie de la barra. Con qué contribuyente factura cada sede vive en <b>Facturación</b>, y la página de la marca en su propio apartado: acá se ven las dos porque se declaran una vez para toda la red.</p>
             </div>
 
             <div class="visual-block slots">
                 <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-building"></i></span><div><h4>Perfil de la Marca</h4><p>Identidad global y estado operativo.</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
-                <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-file-invoice-dollar"></i></span><div><h4>Entidades fiscales</h4><p>Contribuyentes, países, credenciales y sedes asignadas.</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
                 <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-scale-balanced"></i></span><div><h4>Condiciones legales</h4><p>Políticas de la entidad fiscal seleccionada.</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
-                <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-globe"></i></span><div><h4>Página pública</h4><p>La página de la marca y los enlaces de cada local.</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
+                <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-brain"></i></span><div><h4>Asistente IA</h4><p>Proveedor, modelo y contexto del asistente interno.</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
+                <div class="slot-card"><div class="slot-info"><span class="slot-icon"><i class="fas fa-link"></i></span><div><h4>Conexiones</h4><p>IA externas conectadas a esta marca (MCP).</p></div></div><span class="slot-action"><i class="fas fa-chevron-right"></i></span></div>
             </div>
         </div>
     </section>
@@ -324,7 +324,7 @@
                     </div>
                     <div class="note purple">
                         <i class="fas fa-magnifying-glass"></i>
-                        <span>La barra de Configuración tiene <b>buscador</b>: filtra las secciones por su nombre y su descripción, como "fiscal", "condiciones" o "página".</span>
+                        <span>La barra de Configuración tiene <b>buscador</b>: filtra las secciones por su nombre y su descripción, como "condiciones", "IA" o "conexiones".</span>
                     </div>
                 </div>
             </div>
@@ -336,9 +336,9 @@
         <div class="glow-blue"></div>
         <div class="slide-content-wide">
             <div class="text-block">
-                <h3 style="color: #60a5fa;">Entidades fiscales</h3>
+                <h3 style="color: #60a5fa;">Facturación · Entidades fiscales</h3>
                 <h2>El CUIT es del contribuyente, y cada sede factura con uno</h2>
-                <p>Probalo: asigná y desasigná sedes. La de Montevideo no se puede sumar a una entidad argentina.</p>
+                <p>Vive en <b>Facturación</b>, en la barra de la marca, con tres solapas: Sedes, Entidades fiscales y Datos fiscales. En Sedes se ve cada local con su entidad, su punto de venta, si factura sola, sus topes y lo que consumió del cupo del CUIT en el mes. Probalo: asigná y desasigná sedes. La de Montevideo no se puede sumar a una entidad argentina.</p>
             </div>
 
             <div class="visual-block fiscal demo" data-fiscal>
@@ -396,7 +396,7 @@
                 <table class="who-table">
                     <thead><tr><th>Dónde</th><th>Qué se declara</th></tr></thead>
                     <tbody>
-                        <tr><td>Marca · Entidades fiscales</td><td>Contribuyente por país, credenciales, entorno y sedes asignadas.</td></tr>
+                        <tr><td>Marca · Facturación</td><td>Contribuyente por país, credenciales, entorno y sedes asignadas. En Sedes, lo de cada local junto, con los topes del mes.</td></tr>
                         <tr><td>Marca · Condiciones legales</td><td>Las políticas de cada entidad fiscal.</td></tr>
                         <tr><td>Sede · Facturación</td><td>Su punto de venta y si usa la autofacturación, con qué medios y hasta qué monto sin DNI.</td></tr>
                         <tr><td>Sede · Tienda</td><td>Contacto y datos fiscales del local. Las políticas de la marca se ven ahí, pero no se editan.</td></tr>
@@ -416,9 +416,9 @@
         <div class="glow-orange"></div>
         <div class="slide-content-wide">
             <div class="text-block">
-                <h3 style="color: var(--kpi-orange);">Página pública</h3>
+                <h3 style="color: var(--kpi-orange);">Página de la Marca · apartado propio</h3>
                 <h2>Una página para la marca, y cada local colgando de su dominio</h2>
-                <p>Probalo: prendé la página de la marca y elegí una portada.</p>
+                <p>Tiene su lugar en la barra, como la Tienda en Línea de una sede: cuatro tarjetas (Diseño, Locales, Contacto y redes, Publicación) y una vista previa al costado. Probalo: prendé la página de la marca y elegí una portada.</p>
             </div>
 
             <div class="visual-block page-split demo" data-page>
@@ -446,10 +446,46 @@
                 <i class="fas fa-link"></i>
                 <span>Cada local cuelga del dominio de la marca: <b>un solo sitio concentra las visitas</b> en vez de repartirlas entre dominios que compiten por el mismo nombre. El nombre de cada dirección sale del identificador del local, en sus ajustes.</span>
             </div>
+            <div class="note warn" style="margin-top: 8px;">
+                <i class="fas fa-store-slash"></i>
+                <span>La tarjeta Locales lista todas las sedes y <b>marca las que no aparecen</b>, con el motivo (por ejemplo, sin teléfono) y un atajo a sus ajustes. Arriba, <b>Estadísticas</b> y <b>Suscripciones</b> abren las de todas las sedes juntas, con un selector para mirar una sola.</span>
+            </div>
         </div>
     </section>
 
-    <!-- SLIDE 6: NAVEGACIÓN -->
+    <!-- SLIDE 6: ASISTENTE IA Y CONEXIONES -->
+    <section class="slide">
+        <div class="glow-purple"></div>
+        <div class="slide-content-wide">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-purple);">Asistente IA y Conexiones</h3>
+                <h2>La IA de adentro y la de afuera, por separado</h2>
+                <p>Las dos solapas nuevas de Configuración. Son de la marca: cada sede guarda las suyas.</p>
+            </div>
+
+            <div class="visual-block split" style="grid-template-columns: 1fr 1fr;">
+                <div class="card">
+                    <div class="card-heading"><div><h4><i class="fas fa-brain" style="color:#c084fc;"></i> Asistente IA</h4><p>Proveedor, modelo y contexto del asistente interno. Es el mismo asistente que se abre parado en la marca, y su botón "Configurar" trae acá.</p></div></div>
+                    <div class="field-grid" style="margin-top: 10px;">
+                        <div class="f"><label>Proveedor</label><div class="input">Anthropic</div></div>
+                        <div class="f"><label>Modelo</label><div class="input">claude-sonnet-5-6</div></div>
+                        <div class="f wide"><label>Contexto de la marca</label><div class="input area">Velas y aromas hechos a mano. Tres locales en la ciudad.</div></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-heading"><div><h4><i class="fas fa-link" style="color:#5eead4;"></i> Conexiones</h4><p>Conectá tu propia IA (Claude, ChatGPT u otra) para preguntarle sobre tu negocio. Solo puede leer.</p></div></div>
+                    <div class="toggle-line"><span>Permitir conexiones de IA externas<small>Prendido, muestra la dirección para pegar en Claude o en ChatGPT.</small></span><span class="switch on" aria-hidden="true"></span></div>
+                    <div class="branch-links" style="margin-top: 8px;">
+                        <div><span><b>Claude</b> · Ana Pérez<br><small style="color:#94a3b8;">Ventas, Stock · último uso hoy</small></span><code>Revocar</code></div>
+                        <div><span><b>ChatGPT</b> · Luis Gómez<br><small style="color:#94a3b8;">Finanzas · sin usar</small></span><code>Revocar</code></div>
+                    </div>
+                    <div class="notice" style="color:#bfdbfe; background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.2);"><i class="fas fa-bolt"></i><span>El interruptor y el revocar se guardan en el acto, sin esperar al botón de guardar: cortar un acceso no queda pendiente.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: NAVEGACIÓN -->
     <section class="slide">
         <div class="glow-purple" style="left: 50%; transform: translateX(-50%); top: -300px; width: 800px; height: 800px;"></div>
         <div class="slide-content-wide" style="align-items: center;">

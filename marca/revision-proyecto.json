@@ -1,0 +1,176 @@
+{
+  "reviewed_at": "2026-12-22",
+  "project_commit": "9e8981d5",
+  "hashed_from": "working_tree",
+  "modules": [
+    {
+      "file": "index.html",
+      "id": "mapa",
+      "name": "Mapa de la marca",
+      "sources": [
+        "frontend/src/modules/core/ui/constants/workspaceMenu.js"
+      ]
+    },
+    {
+      "file": "home.html",
+      "id": "home",
+      "name": "Resumen Global",
+      "sources": [
+        "frontend/src/modules/workspaces/brand/components/network/Kpis.vue",
+        "frontend/src/modules/workspaces/brand/constants/homeQuickActions.js",
+        "frontend/src/modules/workspaces/brand/views/Home.vue"
+      ]
+    },
+    {
+      "file": "red.html",
+      "id": "red",
+      "name": "Red",
+      "sources": [
+        "docs/vales-de-regalo.md",
+        "frontend/src/modules/workspaces/brand/components/network/GiftCardNetworkWidget.vue",
+        "frontend/src/modules/workspaces/brand/utils/radarRows.js",
+        "frontend/src/modules/workspaces/brand/views/Performance.vue",
+        "frontend/src/modules/workspaces/brand/views/Red.vue"
+      ]
+    },
+    {
+      "file": "perfiles.html",
+      "id": "perfiles",
+      "name": "Perfiles de Sede",
+      "sources": [
+        "frontend/src/modules/core/ui/constants/workspaceMenu.js",
+        "frontend/src/modules/workspaces/brand/views/NodeProfiles.vue"
+      ]
+    },
+    {
+      "file": "catalogo.html",
+      "id": "catalogo",
+      "name": "Catálogo Maestro",
+      "sources": [
+        "frontend/src/modules/features/catalog/CLAUDE.md",
+        "frontend/src/modules/features/catalog/views/Staging.vue",
+        "frontend/src/modules/workspaces/brand/utils/catalogRequestApproval.js",
+        "frontend/src/modules/workspaces/brand/views/CatalogRadar.vue"
+      ]
+    },
+    {
+      "file": "recetas.html",
+      "id": "recetas",
+      "name": "Recetas",
+      "sources": [
+        "docs/recetas-de-la-marca.md",
+        "frontend/src/modules/workspaces/factory/views/Production.vue"
+      ]
+    },
+    {
+      "file": "campanas.html",
+      "id": "campanas",
+      "name": "Difusión",
+      "sources": [
+        "docs/email-marketing.md",
+        "frontend/src/modules/workspaces/brand/components/campaigns/CampaignsCreateModal.vue",
+        "frontend/src/modules/workspaces/brand/components/campaigns/RetentionPanel.vue",
+        "frontend/src/modules/workspaces/brand/utils/campaignDeliveries.js",
+        "frontend/src/modules/workspaces/brand/views/Campaigns.vue"
+      ]
+    },
+    {
+      "file": "contestadora.html",
+      "id": "contestadora",
+      "name": "Contestadora",
+      "sources": [
+        "docs/preguntas-de-mercado-libre.md",
+        "frontend/src/modules/workspaces/brand/components/campaigns/AutoResponderAttachment.vue",
+        "frontend/src/modules/workspaces/brand/components/campaigns/AutoResponderPanel.vue",
+        "frontend/src/modules/workspaces/brand/views/AutoResponses.vue"
+      ]
+    },
+    {
+      "file": "galeria.html",
+      "id": "galeria",
+      "name": "Mi Galería",
+      "sources": [
+        "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryConnectionPanel.vue",
+        "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryImportModal.vue",
+        "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryMigrateModal.vue",
+        "frontend/src/modules/workspaces/brand/utils/mediaTrash.js",
+        "frontend/src/modules/workspaces/brand/views/Gallery.vue"
+      ]
+    },
+    {
+      "file": "talento.html",
+      "id": "talento",
+      "name": "Talento",
+      "sources": [
+        "frontend/src/modules/workspaces/branch/views/Staff.vue",
+        "frontend/src/modules/workspaces/brand/components/network/Accordion.vue",
+        "frontend/src/modules/workspaces/brand/components/network/Drawer.vue",
+        "frontend/src/modules/workspaces/brand/views/Network.vue"
+      ]
+    },
+    {
+      "file": "estandares.html",
+      "id": "estandares",
+      "name": "Estándares",
+      "sources": [
+        "frontend/src/modules/workspaces/brand/views/Standards.vue"
+      ]
+    },
+    {
+      "file": "ajustes.html",
+      "id": "ajustes",
+      "name": "Ajustes de Marca",
+      "sources": [
+        "docs/identidad-fiscal-marca-y-sucursal.md",
+        "frontend/src/modules/features/settings/components/AiConnectionsPanel.vue",
+        "frontend/src/modules/features/settings/components/BrandBillingControl.vue",
+        "frontend/src/modules/workspaces/brand/views/Billing.vue",
+        "frontend/src/modules/workspaces/brand/views/PublicPage.vue",
+        "frontend/src/modules/workspaces/brand/views/Settings.vue"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "docs/email-marketing.md": "bb933d0d937cb44010160975772793d2a5169a235b18bed85319eafd4e253863",
+    "docs/identidad-fiscal-marca-y-sucursal.md": "da305be1a9ad6b35680804a7d522f3fcc4cdcc47e416e8aaf628abf2bde5f1a4",
+    "docs/preguntas-de-mercado-libre.md": "7f92872f341ca5d9e53ff6dde4fb0028b9326791575adea385e801793e7de89a",
+    "docs/recetas-de-la-marca.md": "d742cfd095810ea1d0170c1c51d7bc3464f532ea0d19e76ea0c1f5a44acbf4d1",
+    "docs/vales-de-regalo.md": "5fb17b22b77f95855943c2a86e1a43fcbbe626583c6ca0e2c45aa3e55b8018ac",
+    "frontend/src/modules/core/ui/constants/workspaceMenu.js": "914f2f3845bc89cfd6013fdbe7abb3ed126d72535b50ac8e59d3aa5aa70d0a36",
+    "frontend/src/modules/features/catalog/CLAUDE.md": "002ab5faf7af2355963fd5fdcab6cf918e6deac45e9291bdadc048b1f37a5a5b",
+    "frontend/src/modules/features/catalog/views/Staging.vue": "e621c551ce3c31667dc487e1bce7ff07f6901179ee297ac53b29dd0c6f9a9953",
+    "frontend/src/modules/features/settings/components/AiConnectionsPanel.vue": "09b7c9d804b643da514d5034699ba38791dcd16491a282969b7b1f61638c2cf0",
+    "frontend/src/modules/features/settings/components/BrandBillingControl.vue": "0fb4535044a8f3f8424fc726d39a09a0274bad5955e1aff3fc4aab68ae17cb3a",
+    "frontend/src/modules/workspaces/branch/views/Staff.vue": "fed39dac7f1c5997ee7d1ebe89c1f7acbab3380935db17371224a2ff22935fd8",
+    "frontend/src/modules/workspaces/brand/components/campaigns/AutoResponderAttachment.vue": "a0f08708c94c2e245015be3f4df5dc832aafc8bdcc3b053f4bfc5c3d51dfacd2",
+    "frontend/src/modules/workspaces/brand/components/campaigns/AutoResponderPanel.vue": "cd478429493e24fd553026c15f4080923d2429ce2119902ebca271699a72959e",
+    "frontend/src/modules/workspaces/brand/components/campaigns/CampaignsCreateModal.vue": "7797231139dd32225df32836529e7a0323dafc5dc7f990abb43c07b41824530c",
+    "frontend/src/modules/workspaces/brand/components/campaigns/RetentionPanel.vue": "d8f75cd7d962ed6d2476da39a3edfca7c45c34c58fbb5994ebb5fe515efe4b59",
+    "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryConnectionPanel.vue": "0c8288ae0b68d6b1452348dd5ae8f9fdadd0de440c04d923d155ceb0f0fbf67c",
+    "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryImportModal.vue": "da298225ba9d509dee76ae30e6e40a93b389f37579902b52db23ec952e6ab689",
+    "frontend/src/modules/workspaces/brand/components/gallery/CloudinaryMigrateModal.vue": "87dc5b76b42d93711446e3682a1c26d3a5dfaab5ce8959f512ae2d657c530cb8",
+    "frontend/src/modules/workspaces/brand/components/network/Accordion.vue": "4921fdb79ed76e17f2034722935b08aff1b0aa9a79b87fe9face3c3c75e5b241",
+    "frontend/src/modules/workspaces/brand/components/network/Drawer.vue": "3c47748d1ed9592fcdf5d40327ac0c11248e1e0a4544edf4cd94e4563109679c",
+    "frontend/src/modules/workspaces/brand/components/network/GiftCardNetworkWidget.vue": "2aa5ef0fb6b8394890a01a7ac9890d9e5db6ef9898c0f06035da0395a682ef90",
+    "frontend/src/modules/workspaces/brand/components/network/Kpis.vue": "499a2787c5b3481f73b2ae6eaf4c564f548fc6c79385a2104ba5a442f18a902a",
+    "frontend/src/modules/workspaces/brand/constants/homeQuickActions.js": "30ce40d59d74cf90eb51bb4108470ec6b981fbfb2e5b3894fdea95b9210e71d2",
+    "frontend/src/modules/workspaces/brand/utils/campaignDeliveries.js": "9e0db92f7d78a72216515e250ef75550d79e49e147400727376ba15d7340eccf",
+    "frontend/src/modules/workspaces/brand/utils/catalogRequestApproval.js": "78aa8feb390a99f0ca1765c8dd017c845ef9c111fc4315b05c8a47fa27bb7816",
+    "frontend/src/modules/workspaces/brand/utils/mediaTrash.js": "bff670cc68f6b1bb7ec0b2479a2d26ab218b47381ccfb48038eab5c3bce948eb",
+    "frontend/src/modules/workspaces/brand/utils/radarRows.js": "f9d90033e4d9b57ef198f49ecd94916053b2e6be73e3606ce1dca1bb6be12d2b",
+    "frontend/src/modules/workspaces/brand/views/AutoResponses.vue": "8dadddde56785a07b2c9a2b9aa4c07a71fb5d00aceeb7ee3d098a633831ee0d2",
+    "frontend/src/modules/workspaces/brand/views/Billing.vue": "70dc319fb87668d7fac7dcd5a5ef41cd4bbe1dacf036ac0175f0edf775d119fa",
+    "frontend/src/modules/workspaces/brand/views/Campaigns.vue": "b77aa0558a5c678c7b42fd840164f5c1bc1d5aa1d26d31bee7a5a301592732ba",
+    "frontend/src/modules/workspaces/brand/views/CatalogRadar.vue": "0c14ce877703d8532718d4c932edec79b25302273734e22eb82ac22ff194f910",
+    "frontend/src/modules/workspaces/brand/views/Gallery.vue": "c9312304c2f8a8ce3a0faae74921b80ecf978becb0eae265c00e3cf429038fd2",
+    "frontend/src/modules/workspaces/brand/views/Home.vue": "b7f051ee55b3ab755b2ffe83376c16a9eaac48ca80cdca30a620ca054d51b533",
+    "frontend/src/modules/workspaces/brand/views/Network.vue": "7f8be970afa32c7197a08429f72d9e4cad459906c6a3ba2cc30c31ae633d03a0",
+    "frontend/src/modules/workspaces/brand/views/NodeProfiles.vue": "b771970187489c4210759ee83dea75b44e8b4aa940a57d0937cbcb531c0370c4",
+    "frontend/src/modules/workspaces/brand/views/Performance.vue": "b549565e022cc2bc3ed1c2f3f8af66f1e4034bf18138056c6e2a99796ae442bb",
+    "frontend/src/modules/workspaces/brand/views/PublicPage.vue": "674b5a84df86eadcd3cf5fdbda5c4873eded55a6bd94d1c611d51f38c5213ed2",
+    "frontend/src/modules/workspaces/brand/views/Red.vue": "ba4e10e6575497dcbc2bfa52429cb1de00af3994e6fcc08f23c46cc72db853bc",
+    "frontend/src/modules/workspaces/brand/views/Settings.vue": "b8afe8aa13e5b978033665cf3e3ec823057cbc844188774dd4dc7999b6077e95",
+    "frontend/src/modules/workspaces/brand/views/Standards.vue": "9a7d33375c138324a51d59ec2fefc484e20d821805822b561c450579e5cea02e",
+    "frontend/src/modules/workspaces/factory/views/Production.vue": "a83f4d8c14054d3ce4659644aba2bed04aa99e9104f93bb554b54054dd2bbcfe"
+  }
+}

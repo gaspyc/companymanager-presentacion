@@ -285,7 +285,7 @@
             <div class="cover text-block">
                 <h3 style="color: #c084fc;">Apartado de Marca</h3>
                 <h1><span>Talento</span></h1>
-                <p>El equipo de todas las sedes en una sola pantalla: quién lidera cada local, cuántos turnos tiene hoy cada persona y qué sede se quedó sin nadie a cargo. Desde acá se cambia el puesto de alguien o se lo mueve a otra sede.</p>
+                <p>El equipo de todas las sedes en una sola pantalla: quién lidera cada local, cuántos turnos tiene hoy cada persona y qué sede se quedó sin nadie a cargo. Desde acá se cambia el puesto de alguien o se lo muda a otra sede, o a la marca.</p>
             </div>
 
             <div class="visual-block three-row">
@@ -451,9 +451,9 @@
         <div class="glow-orange"></div>
         <div class="slide-content-wide">
             <div class="text-block">
-                <h3 style="color: var(--kpi-orange);">Mover a otra sede</h3>
-                <h2>Se va de una sede, llega a la otra, y queda registrado</h2>
-                <p>Probalo: elegí a alguien, una sede de destino y un motivo, y movelo.</p>
+                <h3 style="color: var(--kpi-orange);">Mudar a otra sede o a la marca</h3>
+                <h2>Se va de un lugar, llega al otro con su puesto, y queda registrado</h2>
+                <p>Probalo: elegí a alguien, a dónde va y el puesto que va a tener ahí, y mudala.</p>
             </div>
 
             <div class="visual-block move-split demo" data-move>
@@ -465,9 +465,10 @@
                         <span class="role-badge large-badge" data-m-role>Vendedor</span>
                     </div>
                     <div class="action-box">
-                        <p>Si esta persona necesita apoyar otra sucursal, puedes moverla y dejar registrado por que se hizo el traslado.</p>
+                        <p>Mudala a otra sede o a la marca. Elegí el puesto que va a tener ahí: cada lugar tiene los suyos. Su historial de ventas y horas queda en el lugar de origen.</p>
                         <select class="role-select" data-m-person aria-label="Persona"></select>
-                        <select class="role-select" data-m-target aria-label="Sede destino"></select>
+                        <select class="role-select" data-m-target aria-label="Destino"></select>
+                        <select class="role-select" data-m-place-role aria-label="Puesto en el destino"></select>
                         <select class="role-select" data-m-reason aria-label="Motivo">
                             <option value="Cobertura">Cobertura</option>
                             <option value="Refuerzo">Refuerzo</option>
@@ -475,20 +476,20 @@
                             <option value="Formacion">Formacion</option>
                         </select>
                         <textarea class="transfer-note" data-m-note maxlength="180" placeholder="Nota opcional para el historial interno"></textarea>
-                        <button type="button" class="btn-transfer-live" data-m-go>Mover a otra sede</button>
+                        <button type="button" class="btn-transfer-live" data-m-go>Mudar</button>
                     </div>
                 </div>
 
                 <div class="stack">
                     <div class="result">
-                        <h6>Lo que pasa al moverla</h6>
+                        <h6>Lo que pasa al mudarla</h6>
                         <div class="stack" data-m-result>
-                            <div class="note"><i class="fas fa-circle-info"></i><span>Elegí una sede de destino para habilitar el botón.</span></div>
+                            <div class="note"><i class="fas fa-circle-info"></i><span>Elegí a dónde va y su puesto ahí para habilitar el botón.</span></div>
                         </div>
                     </div>
                     <div class="note warn">
-                        <i class="fas fa-user-tag"></i>
-                        <span>Llega a la nueva sede como <b>Personal Base</b>, sin puesto y sin permisos especiales: los puestos son de cada sede, así que hay que darle uno allá.</span>
+                        <i class="fas fa-user-tie"></i>
+                        <span><b>La marca es un lugar más</b>: ahí va quien trabaja para la marca y no en una sede, como el contador. Figura en la lista para mudar gente, pero no cuenta en las alertas. A su equipo se lo suma con una invitación por mail, desde "Equipo de la marca".</span>
                     </div>
                 </div>
 
@@ -559,6 +560,17 @@
                 { name: 'Valentina Ruiz', role: 'Vendedora', color: '#06b6d4' },
             ] },
         ];
+        const BRAND = { id: 0, name: 'Aurora Velas', brand: true, turns: 0, staff: [
+                { name: 'Gabriel Funes', role: 'Contador', color: '#a855f7' },
+            ] };
+            // Cada lugar arma sus puestos: el de origen no viaja.
+            const PLACE_ROLES = {
+                0: [['Contador', '#a855f7'], ['Administración', '#3b82f6']],
+                1: [['Encargado', '#f59e0b'], ['Vendedor', '#06b6d4'], ['Cajera', '#ec4899']],
+                2: [['Encargada', '#f59e0b'], ['Cajero', '#ec4899'], ['Profesional', '#10b981']],
+                3: [['Vendedor', '#06b6d4'], ['Cajera', '#ec4899']],
+                4: [['Vendedora', '#06b6d4']],
+            };
         const DAY = 24 * 60 * 60 * 1000;
         const HISTORY = [
             { name: 'Ana Ríos', from: 'Sede Plaza', fromId: 4, to: 'Sede Centro', toId: 1, at: Date.now() - 3 * DAY },
@@ -621,7 +633,8 @@
             const root = document.querySelector('[data-move]');
             if (!root) return;
             const $ = s => root.querySelector(s);
-            const people = () => NETWORK.flatMap(b => b.staff.map(p => ({ ...p, branch: b })));
+            const PLACES = [...NETWORK, BRAND];
+            const people = () => PLACES.flatMap(b => b.staff.map(p => ({ ...p, branch: b })));
             let current = people().find(p => p.name === 'Tomás Gil');
             let freshAt = null;
 
@@ -643,8 +656,15 @@
 
             function drawSelectors() {
                 $('[data-m-person]').innerHTML = people().map(p => `<option value="${p.name}" ${p.name === current.name ? 'selected' : ''}>${p.name} · ${p.branch.name}</option>`).join('');
-                $('[data-m-target]').innerHTML = '<option value="">Selecciona una sede destino</option>' +
-                    NETWORK.filter(b => b.id !== current.branch.id).map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+                $('[data-m-target]').innerHTML = '<option value="">Elegí a dónde va</option>' +
+                    PLACES.filter(b => b.id !== current.branch.id).map(b => `<option value="${b.id}">${b.name}${b.brand ? ' (marca)' : ''}</option>`).join('');
+                drawPlaceRoles();
+            }
+            function drawPlaceRoles() {
+                const sel = $('[data-m-place-role]');
+                const id = $('[data-m-target]').value;
+                sel.style.display = id === '' ? 'none' : '';
+                sel.innerHTML = '<option value="">Elegí su puesto ahí</option>' + (id === '' ? '' : PLACE_ROLES[id].map(([r]) => `<option value="${r}">${r}</option>`).join(''));
             }
             function drawPerson() {
                 $('[data-m-avatar]').textContent = current.name.charAt(0);
@@ -657,10 +677,10 @@
                 badge.style.color = current.color;
                 const blocked = current.owner;
                 const go = $('[data-m-go]');
-                const ready = !blocked && $('[data-m-target]').value;
+                const ready = !blocked && $('[data-m-target]').value && $('[data-m-place-role]').value;
                 go.disabled = !ready;
                 go.classList.toggle('is-disabled', !ready);
-                ['[data-m-target]', '[data-m-reason]', '[data-m-note]'].forEach(s => { $(s).disabled = blocked; });
+                ['[data-m-target]', '[data-m-place-role]', '[data-m-reason]', '[data-m-note]'].forEach(s => { $(s).disabled = blocked; });
                 if (blocked) {
                     $('[data-m-result]').innerHTML = '<div class="note warn"><i class="fas fa-lock"></i><span>La persona responsable principal de la sede no puede transferirse desde este panel.</span></div>';
                 }
@@ -676,19 +696,23 @@
 
             $('[data-m-person]').addEventListener('change', e => {
                 current = people().find(p => p.name === e.target.value);
-                $('[data-m-result]').innerHTML = '<div class="note"><i class="fas fa-circle-info"></i><span>Elegí una sede de destino para habilitar el botón.</span></div>';
+                $('[data-m-result]').innerHTML = '<div class="note"><i class="fas fa-circle-info"></i><span>Elegí a dónde va y su puesto ahí para habilitar el botón.</span></div>';
                 drawSelectors(); drawPerson();
             });
-            $('[data-m-target]').addEventListener('change', drawPerson);
+            $('[data-m-target]').addEventListener('change', () => { drawPlaceRoles(); drawPerson(); });
+            $('[data-m-place-role]').addEventListener('change', drawPerson);
             $('[data-m-search]').addEventListener('input', drawHistory);
             $('[data-m-go]').addEventListener('click', () => {
-                const target = NETWORK.find(b => b.id === Number($('[data-m-target]').value));
+                const target = PLACES.find(b => b.id === Number($('[data-m-target]').value));
+                const roleName = $('[data-m-place-role]').value;
+                if (!roleName) return;
                 if (!target || current.owner) return;
                 const source = current.branch;
                 const reason = $('[data-m-reason]').value;
                 const note = $('[data-m-note]').value.trim();
                 source.staff = source.staff.filter(p => p.name !== current.name);
-                const moved = { name: current.name, role: 'Personal Base', color: '#94a3b8' };
+                const roleColor = PLACE_ROLES[target.id].find(([r]) => r === roleName)[1];
+                const moved = { name: current.name, role: roleName, color: roleColor };
                 target.staff.push(moved);
                 freshAt = Date.now();
                 HISTORY.unshift({ name: moved.name, from: source.name, fromId: source.id, to: target.name, toId: target.id, at: freshAt });
@@ -697,7 +721,7 @@
                 $('[data-m-note]').value = '';
                 $('[data-m-result]').innerHTML = `
                     <div class="note ok"><i class="fas fa-arrow-right-arrow-left"></i><span><b>${moved.name}</b> sale de ${source.name} y queda en ${target.name}. Ya no figura en el equipo de ${source.name}.</span></div>
-                    <div class="note warn"><i class="fas fa-user-tag"></i><span>En ${target.name} arranca como <b>Personal Base</b>, sin permisos especiales.</span></div>
+                    <div class="note warn"><i class="fas fa-user-tag"></i><span>En ${target.name} arranca como <b>${roleName}</b>, con los permisos de ese puesto. Su legajo de ${source.name} queda inactivo con sus ventas y sus horas.</span></div>
                     <div class="note purple"><i class="fas fa-file-signature"></i><span>Queda en el registro con el motivo <b>${reason}</b>${note ? ' y la nota' : ''}. El historial de la pantalla muestra quién se movió, entre qué sedes y cuándo.</span></div>`;
                 drawSelectors(); drawPerson(); drawHistory();
             });

@@ -270,7 +270,7 @@
             {
                 id: 'red',
                 name: 'Red',
-                desc: 'Las sedes lado a lado en el período: facturación, margen de caja y pendientes, y quién edita el catálogo de la marca — sin acceso, con aprobación o directo.',
+                desc: 'Las sedes lado a lado en el período: facturación, margen de caja y pendientes, quién edita el catálogo de la marca — sin acceso, con aprobación o directo— y los cupones que valen en todas las sedes.',
                 file: 'red.html',
                 icon: 'fas fa-network-wired',
                 color: '#3b82f6',
@@ -288,7 +288,7 @@
             {
                 id: 'talento',
                 name: 'Talento',
-                desc: 'El equipo de cada sede, su carga de turnos y las sedes sin líder; el puesto de cada persona y el traslado entre sedes con su motivo.',
+                desc: 'El equipo de cada sede, su carga de turnos y las sedes sin líder; el puesto de cada persona y la mudanza a otra sede o a la marca, con el puesto que tendrá ahí.',
                 file: 'talento.html',
                 icon: 'fas fa-users',
                 color: '#a855f7',
@@ -299,7 +299,7 @@
             {
                 id: 'catalogo',
                 name: 'Catálogo Maestro',
-                desc: 'Un solo catálogo para toda la red: la marca escribe la ficha, cada sede pone su precio, su costo y su stock, y lo que la sede propone espera aprobación.',
+                desc: 'Un solo catálogo para toda la red: la marca escribe la ficha, cada sede pone su precio, su costo y su stock, y lo que la sede propone espera aprobación. Se archiva, se exporta y se hereda en cadena.',
                 file: 'catalogo.html',
                 icon: 'fas fa-layer-group',
                 color: '#06b6d4',
@@ -317,7 +317,7 @@
             {
                 id: 'galeria',
                 name: 'Mi Galería',
-                desc: 'Las fotos de toda la red con su alcance —privada, compartida en la marca o pública para el padrón— y en qué productos se usa cada una.',
+                desc: 'Las fotos de toda la red con su alcance —privada, compartida en la marca o pública para el padrón— en qué productos se usa cada una, y la cuenta de Cloudinary propia.',
                 file: 'galeria.html',
                 icon: 'fas fa-images',
                 color: '#06b6d4',
@@ -336,8 +336,8 @@
             },
             {
                 id: 'campanas',
-                name: 'Campañas',
-                desc: 'Las campañas de la marca, con alcance en todas sus sedes activas: audiencia, canal de difusión y vigencia. La pauta paga de Meta no vive acá.',
+                name: 'Difusión',
+                desc: 'Las campañas de la marca, con alcance en todas sus sedes activas: por el WhatsApp de cada sede o por mail a las listas de todas. La plata se ve en Gastos e Inversiones.',
                 file: 'campanas.html',
                 icon: 'fas fa-bullhorn',
                 color: '#ec4899',
@@ -346,7 +346,7 @@
             {
                 id: 'contestadora',
                 name: 'Contestadora',
-                desc: 'Las respuestas de respaldo de toda la red: contestan por el WhatsApp de cada sede cuando la sede no tiene una propia, con los datos de esa sede.',
+                desc: 'Las respuestas de respaldo de toda la red: contestan por el WhatsApp de cada sede cuando la sede no tiene una propia, con los datos de esa sede, y también en las preguntas de Mercado Libre.',
                 file: 'contestadora.html',
                 icon: 'fas fa-comment-dots',
                 color: '#ec4899',
@@ -355,7 +355,7 @@
             {
                 id: 'ajustes',
                 name: 'Ajustes de Marca',
-                desc: 'El perfil de la marca, las entidades fiscales con las sedes que firman con cada una, las condiciones legales y la página pública.',
+                desc: 'El perfil de la marca, las condiciones legales, el asistente IA y las conexiones de IA externas; y dónde quedaron las entidades fiscales y la página pública.',
                 file: 'ajustes.html',
                 icon: 'fas fa-gear',
                 color: '#14b8a6',
@@ -363,7 +363,7 @@
             },
         ];
 
-        const PROGRESS_KEY = 'marca_20261005_visited_';
+        const PROGRESS_KEY = 'marca_20261222_visited_';
         function readProgress(id) { try { return localStorage.getItem(PROGRESS_KEY + id); } catch { return null; } }
 
         function renderModules() {
