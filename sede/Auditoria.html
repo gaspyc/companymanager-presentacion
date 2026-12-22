@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auditoría Financiera - Pitch</title>
+    <title>Rentabilidad - Pitch</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -285,9 +285,9 @@
         <div class="slide-content-wide grid-split">
             <div class="text-block" style="padding-right: 40px;">
                 <h3 style="color: var(--kpi-green);">Números con Apellido</h3>
-                <h1>Auditoría de <br><span style="color: white;">Rentabilidad</span></h1>
+                <h1>La Pantalla de <br><span style="color: white;">Rentabilidad</span></h1>
                 <p>El mayor error del comerciante es confundir "ventas" con "ganancia". Pero el error del software es contestarlo con un número redondo que no aclara de qué está hablando.</p>
-                <p>Acá cada métrica dice qué mide <strong>y qué no</strong>. Ventas netas no es lo cobrado. Margen bruto no es resultado. Y si hay comprobantes sin conciliar, el resultado no se publica: se muestra el pendiente.</p>
+                <p>Acá cada métrica dice qué mide <strong>y qué no</strong>. Bruto no es lo cobrado. Margen bruto no es resultado. Y cada solapa se compara contra el período anterior. Y si hay comprobantes sin conciliar, el resultado no se publica: se muestra el pendiente.</p>
             </div>
 
             <div class="visual-block glass-panel" style="position: relative; height: 450px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
@@ -309,112 +309,100 @@
             <div class="text-block" style="text-align: center; margin-bottom: 22px; max-width: 1060px; margin-left: auto; margin-right: auto;">
                 <h3 style="color: var(--kpi-blue);">Elegís Qué Mirar</h3>
                 <h2>El Panel de Métricas</h2>
-                <p>Trece métricas repartidas en cuatro secciones —Ventas, Rentabilidad, Inventario actual y Operación—. <strong>No están todas puestas</strong>: se agregan, se sacan y se reordenan, y lo que elijas queda para el negocio. Tocar una abre su desglose a la derecha.</p>
+                <p>Doce métricas repartidas en tres secciones —Ventas, Rentabilidad e Inversión—. <strong>No están todas puestas</strong>: se agregan, se sacan y se reordenan, y lo que elijas queda para el negocio. Tocar una abre su desglose a la derecha, con este período al lado del anterior. El margen bruto se abre producto por producto.</p>
             </div>
 
-            <div class="visual-block auditor-layout">
-
+            <div class="visual-block auditor-layout" style="align-items: stretch;">
                 <div class="kpi-sidebar">
                     <div class="audit-search"><i class="fas fa-search"></i> Buscar canal, empleado, promo...</div>
-
                     <span class="metric-section-title">Ventas</span>
                     <div class="kpi-row">
-                        <div class="kpi-card glass-blue">
-                            <small>Bruto</small>
-                            <h4>$ 1.250.000</h4>
-                            <i class="fas fa-file-invoice-dollar icon-bg"></i>
-                        </div>
+                        <div class="kpi-card glass-blue is-active"><div class="ordering-controls"><span><i class="fas fa-chevron-up"></i></span><span><i class="fas fa-chevron-down"></i></span><span><i class="fas fa-times"></i></span></div>
+                                <small>Bruto</small>
+                                <h4>$ 1.250.000</h4>
+                                <i class="fas fa-file-invoice-dollar icon-bg"></i>
+                            </div>
                         <div class="kpi-card glass-red">
-                            <small>Descuentos</small>
-                            <h4>$ 150.000 <span class="kpi-badge">12%</span></h4>
-                            <i class="fas fa-scissors icon-bg"></i>
-                        </div>
+                                <small>Descuentos</small>
+                                <h4>$ 150.000 <span class="kpi-badge">12%</span></h4>
+                                <i class="fas fa-scissors icon-bg"></i>
+                            </div>
                         <div class="kpi-card glass-blue">
-                            <small>Escalas</small>
-                            <h4>$ 62.000</h4>
-                            <i class="fas fa-layer-group icon-bg"></i>
-                        </div>
-                        <div class="kpi-card glass-slate is-active">
-                            <div class="ordering-controls"><span><i class="fas fa-chevron-up"></i></span><span><i class="fas fa-chevron-down"></i></span><span><i class="fas fa-times"></i></span></div>
-                            <small>Ventas netas</small>
-                            <h4>$ 1.100.000</h4>
-                            <i class="fas fa-money-bill-wave icon-bg"></i>
-                        </div>
+                                <small>Escalas</small>
+                                <h4>$ 62.000 <span class="kpi-badge">5% del bruto</span></h4>
+                                <i class="fas fa-layer-group icon-bg"></i>
+                            </div>
+                        <div class="kpi-card glass-purple">
+                                <small>Vendedores</small>
+                                <h4>6</h4>
+                                <i class="fas fa-users icon-bg"></i>
+                            </div>
                     </div>
-
                     <span class="metric-section-title">Rentabilidad</span>
                     <div class="kpi-row">
                         <div class="kpi-card glass-cyan">
-                            <small>Costo de ventas</small>
-                            <h4>$ 450.000</h4>
-                            <i class="fas fa-box icon-bg"></i>
-                        </div>
+                                <small>Costo de ventas</small>
+                                <h4>$ 450.000</h4>
+                                <i class="fas fa-box icon-bg"></i>
+                            </div>
                         <div class="kpi-card glass-emerald">
-                            <small>Margen bruto</small>
-                            <h4>$ 650.000</h4>
-                            <i class="fas fa-piggy-bank icon-bg"></i>
-                        </div>
+                                <small>Margen bruto</small>
+                                <h4>$ 650.000</h4>
+                                <i class="fas fa-piggy-bank icon-bg"></i>
+                            </div>
                         <div class="kpi-card glass-orange">
-                            <small>Comisiones</small>
-                            <h4>$ 35.000</h4>
-                            <i class="fas fa-percent icon-bg"></i>
-                        </div>
+                                <small>Comisiones</small>
+                                <h4>$ 35.000</h4>
+                                <i class="fas fa-percent icon-bg"></i>
+                            </div>
                         <div class="kpi-add-card">
                             <i class="fas fa-balance-scale"></i>
                             <strong>Resultado neto registrado</strong>
                             <span>Agregar al resumen</span>
                         </div>
                     </div>
-
-                    <span class="metric-section-title">Operación</span>
+                    <span class="metric-section-title">Inversión</span>
                     <div class="kpi-row">
                         <div class="kpi-card glass-pink">
-                            <small>Invertido</small>
-                            <h4>$ 50.000</h4>
-                            <i class="fas fa-chart-line icon-bg"></i>
-                        </div>
-                        <div class="kpi-card glass-purple">
-                            <small>Vendedores / canales</small>
-                            <h4>6</h4>
-                            <i class="fas fa-users icon-bg"></i>
-                        </div>
+                                <small>Invertido</small>
+                                <h4>$ 50.000</h4>
+                                <i class="fas fa-chart-line icon-bg"></i>
+                            </div>
                     </div>
                 </div>
 
                 <div class="detail-panel">
                     <div class="detail-head">
-                        <h4>Ventas netas</h4>
-                        <p>Ventas después de descuentos y redondeos; <strong style="color: #fca5a5;">no equivale a cobros</strong>.</p>
+                        <h4>Bruto</h4>
+                        <p>Ventas brutas efectivas por origen. <strong style="color: #fca5a5;">No equivale a cobros</strong>, y cada fila dice lo que suman sus tickets.</p>
                     </div>
-
                     <div class="audit-list">
                         <div class="audit-item">
                             <div class="progress-fill" style="width: 46%; background: var(--kpi-blue);"></div>
                             <div class="item-info">
                                 <span class="reason-dot" style="background: #22d3ee;"></span>
-                                <div><h5>Mostrador</h5><small>128 ventas</small></div>
+                                <div><h5>Mostrador</h5><small>128 ventas · $ 541.000 en tickets · ↑ 12% vs. anterior</small></div>
                             </div>
-                            <div class="item-amount">$ 506.000<small>46%</small></div>
+                            <div class="item-amount">$ 575.000<small>46%</small></div>
                         </div>
                         <div class="audit-item">
                             <div class="progress-fill" style="width: 32%; background: var(--kpi-purple);"></div>
                             <div class="item-info">
                                 <span class="reason-dot" style="background: #a855f7;"></span>
-                                <div><h5>Tienda online</h5><small>74 ventas</small></div>
+                                <div><h5>Tienda online</h5><small>74 ventas · $ 389.000 en tickets · ↑ 8% vs. anterior</small></div>
                             </div>
-                            <div class="item-amount">$ 352.000<small>32%</small></div>
+                            <div class="item-amount">$ 400.000<small>32%</small></div>
                         </div>
                         <div class="audit-item">
                             <div class="progress-fill" style="width: 22%; background: var(--kpi-pink);"></div>
                             <div class="item-info">
                                 <span class="reason-dot" style="background: #f472b6;"></span>
-                                <div><h5>Turnos y clases</h5><small>61 reservas</small></div>
+                                <div><h5>Mercado Libre</h5><small>52 ventas · $ 268.000 en tickets · nuevo</small></div>
                             </div>
-                            <div class="item-amount">$ 242.000<small>22%</small></div>
+                            <div class="item-amount">$ 275.000<small>22%</small></div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -433,13 +421,13 @@
                 <div class="chain-list">
                     <div class="chain-item is-blue">
                         <strong>Bruto</strong>
-                        <span class="chain-not">Ventas brutas efectivas, antes de descuentos y escalas.</span>
+                        <span class="chain-not">Ventas brutas efectivas, sumadas desde los renglones, antes de descuentos.</span>
                         <span class="chain-value">$ 1.250.000</span>
                     </div>
                     <div class="chain-item is-red">
-                        <strong>Descuentos y escalas</strong>
-                        <span class="chain-not">Van separados a propósito: una rebaja es una decisión, un precio por volumen es una política. <b>No son lo mismo.</b></span>
-                        <span class="chain-value">−$ 212.000</span>
+                        <strong>Descuentos</strong>
+                        <span class="chain-not">Las rebajas, con autor. Las escalas no restan: son <b>la parte del bruto</b> vendida con precio por volumen, y su solapa cierra con el renglón "Sin escala".</span>
+                        <span class="chain-value">−$ 150.000</span>
                     </div>
                     <div class="chain-item is-slate">
                         <strong>Ventas netas</strong>
@@ -465,7 +453,7 @@
 
                 <p class="chain-aside">
                     <i class="fas fa-triangle-exclamation"></i>
-                    <span><strong>Inventario actual va aparte.</strong> Es lo que hay hoy en la estantería al costo de catálogo, <em>independiente del período de ventas</em>. Meterlo en la cadena mezclaría una foto con una película.</span>
+                    <span><strong>El valor en stock va aparte.</strong> Es lo que hay hoy en la estantería al costo de catálogo, <em>independiente del período de ventas</em>. Meterlo en la cadena mezclaría una foto con una película.</span>
                 </p>
             </div>
         </div>
@@ -631,7 +619,7 @@
 
                 <a href="Caja.html" class="qa-btn green" style="border-color: var(--kpi-green);">
                     <div class="qa-icon" style="color: var(--kpi-green);"><i class="fas fa-wallet"></i></div>
-                    <div class="qa-text" style="color: white;">Ir a Flujo<br>de Caja</div>
+                    <div class="qa-text" style="color: white;">Ir a<br>Finanzas</div>
                 </a>
                 
                 <a href="Inversiones.html" class="qa-btn pink" style="border-color: var(--kpi-pink);">

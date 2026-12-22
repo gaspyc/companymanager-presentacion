@@ -327,7 +327,7 @@
         .io-path-ico { width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 14px; }
         .io-path strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
         .io-path span { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-        .io-out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+        .io-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
         .io-out-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 15px 16px; text-align: left; }
         .io-out-card strong { display: block; font-size: 14.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 9px; }
         .io-out-card span { font-size: 12.8px; color: var(--text-muted); line-height: 1.45; }
@@ -993,7 +993,11 @@
 
             <div class="io-out">
                 <div class="io-out-card">
-                    <strong><i class="fas fa-copy" style="color:#94a3b8;"></i> Copiar a Excel</strong>
+                    <strong><i class="fas fa-file-excel" style="color:#34d399;"></i> Excel (.xlsx)</strong>
+                    <span>La planilla, con la foto de cada producto si se pide. Archivados y apagados quedan afuera salvo que se marquen.</span>
+                </div>
+                <div class="io-out-card">
+                    <strong><i class="fas fa-copy" style="color:#94a3b8;"></i> Copiar</strong>
                     <span>La grilla que estás viendo, al portapapeles, lista para pegar en una planilla.</span>
                 </div>
                 <div class="io-out-card">
@@ -1005,6 +1009,41 @@
                     <span>Elegís los destacados y decidís portada, logo, marca y separación por categoría.</span>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7B: ARCHIVAR, FOTOS Y COSTOS -->
+    <div class="slide">
+        <div class="glow-blue" style="top: -250px; left: -200px;"></div>
+        <div class="slide-content-wide grid-split">
+
+            <div class="visual-block glass-panel" style="align-items: stretch; min-width: 0; padding: 22px; display:block;">
+                <div style="display:flex; gap:12px; padding:13px 14px; border:1px solid var(--border-glass); border-radius:12px; background:rgba(0,0,0,.18); margin-bottom:10px; text-align:left;">
+                    <i class="fas fa-box-archive" style="color:#fbbf24; font-size:18px; width:22px; margin-top:2px;"></i>
+                    <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px; margin-bottom:3px;">Archivados</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Archivar apaga el producto y lo saca de la lista de siempre. "Archivados" reemplaza la lista por ellos, con su carpeta si la variante se archivó sola.</span></div>
+                </div>
+                <div style="display:flex; gap:12px; padding:13px 14px; border:1px solid var(--border-glass); border-radius:12px; background:rgba(0,0,0,.18); margin-bottom:10px; text-align:left;">
+                    <i class="fas fa-image" style="color:#60a5fa; font-size:18px; width:22px; margin-top:2px;"></i>
+                    <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px; margin-bottom:3px;">Soltar una foto sobre la fila</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Arrastrada desde el escritorio, la toma la fila: queda pendiente hasta guardar, como desde el modal de la foto. Otro archivo sigue yendo a la importación.</span></div>
+                </div>
+                <div style="display:flex; gap:12px; padding:13px 14px; border:1px solid var(--border-glass); border-radius:12px; background:rgba(0,0,0,.18); margin-bottom:10px; text-align:left;">
+                    <i class="fas fa-scale-unbalanced" style="color:#f87171; font-size:18px; width:22px; margin-top:2px;"></i>
+                    <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px; margin-bottom:3px;">Un costo a mano deja rastro</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Quién, cuándo, antes y después, y la última compra. Si queda por debajo de la mitad o encima del triple de esa compra, guarda igual y avisa.</span></div>
+                </div>
+                <div style="display:flex; gap:12px; padding:13px 14px; border:1px solid var(--border-glass); border-radius:12px; background:rgba(0,0,0,.18); margin-bottom:10px; text-align:left;">
+                    <i class="fas fa-list-check" style="color:#a78bfa; font-size:18px; width:22px; margin-top:2px;"></i>
+                    <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px; margin-bottom:3px;">Características</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Modelo, material, medidas: llegan desde la publicación de Mercado Libre, se editan en el catálogo y salen a los canales.</span></div>
+                </div>
+            </div>
+
+            <div class="text-block" style="padding-left: 40px;">
+                <h3 style="color: var(--kpi-orange, #fb923c); text-align: left;">Lo que se Sumó</h3>
+                <h2 style="text-align: left;">Archivar, Fotos y Costos</h2>
+                <p style="text-align: left;">Un producto que ya no se vende no tiene por qué borrarse: se <strong>archiva</strong>. La sede archiva y desarchiva libre, también lo que archivó la marca; desarchivar no lo prende solo.</p>
+                <p style="text-align: left;">La foto se cambia <strong>soltándola sobre la fila</strong>, sin abrir nada, y en celular igual sobre la tarjeta.</p>
+                <p style="text-align: left;">Y el costo, que define el margen de todo lo que se vende, ya no se pisa en silencio: cada cambio queda auditado y el que se aleja demasiado de la última compra <strong>avisa al guardar</strong>.</p>
+            </div>
+
         </div>
     </div>
 

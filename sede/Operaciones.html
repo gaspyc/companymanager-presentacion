@@ -395,7 +395,7 @@
             <div class="text-block" style="text-align: center; margin-bottom: 26px; max-width: 1050px; margin-left: auto; margin-right: auto;">
                 <h3 style="color: var(--kpi-orange);">Omnicanalidad Real</h3>
                 <h2>El Tablero de Pedidos</h2>
-                <p>Cinco filtros separan de dónde viene cada pedido, y cada uno <strong>lleva su contador</strong>: antes de tocarlo ya sabés cuántas tarjetas vas a ver. El de <strong style="color: var(--kpi-orange);">Con fecha</strong> late cuando hay retiros para hoy.</p>
+                <p>Cinco filtros separan de dónde viene cada pedido, y cada uno <strong>lleva su contador</strong>: antes de tocarlo ya sabés cuántas tarjetas vas a ver. Abre parado en <strong>Todas</strong>, y cada tarjeta dice de qué tipo es. El de <strong style="color: var(--kpi-orange);">Con fecha</strong> late cuando hay retiros para hoy, y "Confirmar comprobantes" cuenta los que esperan revisión.</p>
             </div>
 
             <div class="visual-block">
@@ -671,7 +671,7 @@
                 <h3 style="color: var(--kpi-green); text-align: left;">Seguridad Financiera</h3>
                 <h2 style="text-align: left;">El Botón Sabe Qué Falta</h2>
                 <p style="text-align: left;">Cuando el paquete está armado, el sistema cruza el estado del pedido con el del cobro y con cómo se entrega. El botón cambia solo, y es uno de cuatro.</p>
-                <p style="text-align: left;">Si está <strong>pago</strong>, entrega directo —o "Entregar al delivery" si lo lleva un repartidor—. Si <strong>no está pago</strong>, se pone naranja y pide cobrar antes de que salga la mercadería, con la calculadora de vuelto adentro.</p>
+                <p style="text-align: left;">Si está <strong>pago</strong>, entrega directo —o "Entregar al delivery" si lo lleva un repartidor—. Si <strong>no está pago</strong>, se pone naranja y pide cobrar antes de que salga la mercadería, con la calculadora de vuelto adentro; ahí también se cobra <strong>con cheque</strong>, que entra a la cartera de Finanzas.</p>
                 <p style="text-align: left;">Y si el pedido va a una <strong>ronda de reparto</strong>, no se entrega acá: el botón lo deja disponible en Despachos, que es donde se arma el recorrido.</p>
             </div>
 
@@ -786,6 +786,42 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SLIDE 6B: ENVÍOS POR CORREO -->
+    <div class="slide">
+        <div class="glow-blue" style="top: -250px; right: -200px;"></div>
+        <div class="slide-content-wide grid-split">
+
+            <div class="visual-block glass-panel" style="align-items: stretch; min-width: 0; padding: 22px; display:block;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--border-glass);">
+                        <div style="text-align:left;"><strong style="color:white; font-size:15px;">#1102 · Envío a domicilio</strong><br><small style="color:var(--text-muted);">Andreani · 2 bultos · Caja mediana + Caja chica</small></div>
+                        <span style="font-size:11px; font-weight:800; color:#34d399; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.3); padding:3px 9px; border-radius:20px;">Cargado en Andreani</span>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; text-align:left;">
+                        <span style="flex:none; width:28px; height:28px; border-radius:50%; background:#60a5fa22; border:1px solid #60a5fa66; color:#60a5fa; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px;">1</span>
+                        <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px;">El paquete sale de las cajas del comercio</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Cada tipo de producto dice en qué caja va y cuánto pesa: el correo cotiza con medidas reales, no con un paquete genérico.</span></div>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; text-align:left;">
+                        <span style="flex:none; width:28px; height:28px; border-radius:50%; background:#a78bfa22; border:1px solid #a78bfa66; color:#a78bfa; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px;">2</span>
+                        <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px;">El checkout cotiza el correo</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">O deja el envío "a coordinar" cuando no hay tarifa, y ofrece las sucursales de Andreani cercanas.</span></div>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; text-align:left;">
+                        <span style="flex:none; width:28px; height:28px; border-radius:50%; background:#34d39922; border:1px solid #34d39966; color:#34d399; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px;">3</span>
+                        <div style="min-width:0;"><strong style="display:block; color:white; font-size:14px;">Al cobrar, se carga solo</strong><span style="font-size:12px; color:var(--text-muted); line-height:1.45;">Con la opción prendida, el pedido cobrado se sube a la cuenta PyME de Andreani sin que nadie lo tipee. Los armados a mano se vinculan por dirección.</span></div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;"><span style="padding:7px 11px; border-radius:8px; background:rgba(255,255,255,.06); color:#e2e8f0; font-size:12px; font-weight:700; white-space:nowrap;">Consultar estado</span><span style="padding:7px 11px; border-radius:8px; background:rgba(255,255,255,.06); color:#e2e8f0; font-size:12px; font-weight:700; white-space:nowrap;">Ya lo pagué</span><span style="padding:7px 11px; border-radius:8px; background:#2563eb; color:white; font-size:12px; font-weight:700; white-space:nowrap;">Ver en Andreani</span></div>
+            </div>
+
+            <div class="text-block" style="padding-left: 40px;">
+                <h3 style="color: var(--kpi-blue); text-align: left;">Lo que Viaja por Correo</h3>
+                <h2 style="text-align: left;">Envíos con Andreani</h2>
+                <p style="text-align: left;">Andreani no le da API a una cuenta de Emprendedores y PyMEs, así que la app entra <strong>como lo haría una persona</strong>: con el mail y la contraseña de la cuenta, sube los bultos al importador y el envío queda por pagar en el historial de Andreani.</p>
+                <p style="text-align: left;">El pedido que llega por WhatsApp desde la tienda trae destinatario, DNI y código postal: <strong>al cobrarlo se carga solo</strong>. El que se armó a mano en la página de Andreani se vincula con su pedido cuando la dirección o el celular coinciden sin dudas.</p>
+                <p style="text-align: left;">Desde la tarjeta se consulta el estado, se marca como pagado y se abre en Andreani.</p>
             </div>
 
         </div>

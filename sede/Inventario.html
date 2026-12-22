@@ -1016,6 +1016,64 @@
         </div>
     </div>
 
+    <!-- SLIDE 6B: UBICACIONES -->
+    <div class="slide">
+        <div class="slide-content-wide grid-split">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-blue);">Dónde Está Cada Cosa</h3>
+                <h2>Ubicaciones</h2>
+                <p>Cada estante lleva el código de su etiqueta, y una ubicación puede ir adentro de otra: <strong>depósito › pasillo › estante</strong>. Se ordenan en el recorrido, y así salen en la tabla del inventario y en el orden de armar un pedido.</p>
+                <p>Las <strong>reglas de guardado</strong> dicen dónde va lo que llega ("lo que es Difusores va al A-03"), y al recibir una compra cada renglón tiene su "Guardar en". El stock de un producto puede estar partido entre dos lugares, y <strong>Mover</strong> lo pasa de uno a otro.</p>
+                <p style="font-size: 16px;">Las etiquetas se imprimen con su QR, en hoja A4 o en rollo térmico (con ZPL para las Zebra). Escanear una abre esa ubicación.</p>
+            </div>
+            <div class="visual-block glass-panel" style="padding: 16px; align-items: stretch; gap: 10px; min-width: 0;">
+                <div style="font-size:12px; color:#94a3b8; font-weight:700;">DEP <span style="color:#475569;">›</span> <span style="color:white;">Pasillo A</span></div>
+                <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                    <span style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:9px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); font-size:12px; font-weight:700; color:#93c5fd; white-space:nowrap;"><i class="fas fa-qrcode"></i> Ir a una ubicación</span>
+                    <span style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:9px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); font-size:12px; font-weight:700; color:#cbd5e1; white-space:nowrap;"><i class="fas fa-print"></i> Imprimir etiquetas</span>
+                    <span style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:9px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); font-size:12px; font-weight:700; color:#cbd5e1; white-space:nowrap;"><i class="fas fa-clipboard-check"></i> Contar</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.35);"><span style="font-family:monospace; font-size:14px; font-weight:800; color:white; padding:4px 8px; border-radius:7px; background:rgba(0,0,0,0.3); min-width:56px; text-align:center;">A-01</span><div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:700; color:#e2e8f0;">Estante bajo · difusores</div><div style="font-size:11.5px; color:#94a3b8;">14 productos · regla: Tipo Difusor</div></div></div>
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);"><span style="font-family:monospace; font-size:14px; font-weight:800; color:white; padding:4px 8px; border-radius:7px; background:rgba(0,0,0,0.3); min-width:56px; text-align:center;">A-02</span><div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:700; color:#e2e8f0;">Estante medio</div><div style="font-size:11.5px; color:#94a3b8;">9 productos · regla: Proveedor Velas del Sur</div></div></div>
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);"><span style="font-family:monospace; font-size:14px; font-weight:800; color:white; padding:4px 8px; border-radius:7px; background:rgba(0,0,0,0.3); min-width:56px; text-align:center;">A-03</span><div style="flex:1; min-width:0;"><div style="font-size:13px; font-weight:700; color:#e2e8f0;">Estante alto · repuestos</div><div style="font-size:11.5px; color:#94a3b8;">5 productos</div></div><span style="font-size:11.5px; font-weight:800; color:#93c5fd; white-space:nowrap;">2 adentro ›</span></div>
+                <div style="padding:10px 12px; border-radius:10px; background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.06); font-size:12.5px; color:#cbd5e1;"><strong style="color:white;">Difusor Vainilla 250 ml</strong><br><span style="color:#94a3b8;">A-01 habitual 6 u · ENTRE 4 u · lote V12</span> <span style="float:right; color:#93c5fd; font-weight:800;">Mover</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6C: TOMA DE INVENTARIO -->
+    <div class="slide">
+        <div class="slide-content-wide grid-split">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-orange);">Contar Sin Cerrar el Local</h3>
+                <h2>Toma de Inventario</h2>
+                <p>Se cuenta una zona —una ubicación, un tipo, una marca— con la pistola, con la cámara del celular o buscando por nombre. Cada escaneo suma uno, y una caja cerrada del proveedor suma lo que trae. Si hay lotes o vencimientos, se cuenta <strong>por lote</strong>.</p>
+                <p>Cada fila muestra lo contado contra lo que decía el sistema, en unidades y en plata. <strong>Aplicar ajuste</strong> mueve el stock con esos números a la vista; <strong>Descartar</strong> no toca nada.</p>
+                <p style="font-size: 16px;">Se puede programar cada N días. "Lo que más rota" es el conteo cíclico: cada semana pide los que más se vendieron y no se contaron este mes.</p>
+            </div>
+            <div class="visual-block glass-panel" style="padding: 16px; align-items: stretch; gap: 12px; min-width: 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;"><strong style="color:white; font-size:15px;">Estante A · A-01</strong><span style="font-size:11px; font-weight:800; color:#fcd34d; padding:3px 9px; border-radius:10px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3);">Abierta</span></div>
+                <div style="display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:7px;">
+                    <div style="padding:9px 10px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); min-width:0;"><div style="font-size:10.5px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em;">No cierran</div><div style="font-size:16px; font-weight:800; color:white;">3 de 14</div></div>
+                    <div style="padding:9px 10px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); min-width:0;"><div style="font-size:10.5px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em;">Faltó</div><div style="font-size:16px; font-weight:800; color:#fca5a5;">−$ 24.400</div></div>
+                    <div style="padding:9px 10px; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); min-width:0;"><div style="font-size:10.5px; font-weight:800; color:#94a3b8; text-transform:uppercase; letter-spacing:.04em;">Sobró</div><div style="font-size:16px; font-weight:800; color:#6ee7b7;">$ 8.500</div></div>
+                </div>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <tr><th style="padding:7px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; text-align:right; text-align:left;">Producto</th><th style="padding:7px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; text-align:right;">Contado</th><th style="padding:7px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; text-align:right;">Sistema</th><th style="padding:7px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; text-align:right;">Dif.</th><th style="padding:7px 8px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:#94a3b8; text-align:right;">En plata</th></tr>
+                        <tr><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); text-align:left; font-weight:700;">Difusor Vainilla</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06);">4</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#94a3b8;">6</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#fca5a5; font-weight:800;">−2</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#fca5a5;">−$ 24.400</td></tr>
+                        <tr><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); text-align:left; font-weight:700;">Textil Lavanda</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06);">7</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#94a3b8;">6</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#6ee7b7; font-weight:800;">+1</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#6ee7b7;">$ 8.500</td></tr>
+                        <tr><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); text-align:left; font-weight:700;">Set Velas Premium</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06);">3</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#94a3b8;">3</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#94a3b8; font-weight:800;">0</td><td style="padding:8px; font-size:12.5px; color:#e2e8f0; text-align:right; white-space:nowrap; border-top:1px solid rgba(255,255,255,0.06); color:#94a3b8;">—</td></tr>
+                    </table>
+                </div>
+                <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                    <span style="display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:9px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); font-size:12px; font-weight:700; color:#cbd5e1; white-space:nowrap;"><i class="fas fa-xmark"></i> Descartar</span>
+                    <span style="display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:9px; background:#f59e0b; color:#111827; font-size:12px; font-weight:800;"><i class="fas fa-check"></i> Aplicar ajuste</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- SLIDE 8: NAVEGACIÓN -->
     <div class="slide">
         <div class="glow-blue"></div>

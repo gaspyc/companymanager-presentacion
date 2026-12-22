@@ -42,6 +42,35 @@ El mapa pasa a 28 apartados. En `revision-proyecto.json` se registraron solo las
 
 Las cuatro se midieron con Firefox headless por WebDriver: a 1440 × 860 la diapositiva más alta mide 681 px (Fabricación, que ya estaba así) y la más alta de lo nuevo 572 px, todas dentro de 780. El `scrollWidth` de 1584 px que aparece a 1440 lo dan las luces de fondo con `right: -10vw`; el `overflow: hidden` del body las recorta y no hay scroll. En el modo celular Firefox no achica la ventana por debajo de unos 488 px, así que el ancho de 375 px queda por mirar en un teléfono o con el modo responsive del navegador.
 
+## Contenido revisado el 22 de diciembre de 2026
+
+Después de rehacer Mercado Libre y Contabilidad se revisó el contenido de cada presentación contra lo que el código cambió desde septiembre. Las diapositivas nuevas van antes de la de navegación, con el mismo armado (`grid-split`, maqueta en `glass-panel` con `min-width: 0`), y cada una se miró a 1440 y a 375 px.
+
+- **Tienda**: el checkout pasa a «Los Caminos de Pago» (la transferencia es un paso aparte, con centavos, «Copiar alias» / «Copiar importe» y comprobante; cuenta corriente). Trece diseños en vez de siete. Nueva «Lo que Vende Solo»: cupones, puntos, cupones de regalo, opiniones con foto, comprados juntos, avisame cuando vuelva, suscribite y ahorrá, botón de WhatsApp.
+- **Promociones**: la solapa «Comprados juntos» (diapositiva nueva), el modo Surtido de los combos y la papelera.
+- **Catálogo**: exportar a Excel con fotos, y una diapositiva de archivados, la foto que se suelta sobre la fila, el costo a mano que deja rastro y las características para Mercado Libre.
+- **Operaciones**: los contextos, el cobro con cheque y una diapositiva de envíos con Andreani (cajas, cotización en el checkout, carga sola al cobrar).
+- **Proveedores**: el remito en PDF que se suelta en la pantalla, serie y ubicación al recibir, y una diapositiva de costos de importación (`docs/costos-de-importacion.md`).
+- **Facturación**: nueva «Los Topes de la Marca» (cupo por CUIT, porcentaje por sede, máximo por ticket; frenan solo la automática y la campana avisa) y remito/factura que se imprimen en la computadora y se descargan en el celular.
+- **Mercado Libre** (después de rehecha): combos a elección con «Determinar productos» y «Completar la ficha sola», del 19 de diciembre.
+- **Contestadora**: nueva diapositiva de preguntas de Mercado Libre (regla por regla, sin datos de contacto).
+- **Inicio de la sede**: el KPI «Balance en Caja» se llama «Neto», y el tercer tablero es el de la sede **con insumos** (`handles_supplies`), no un tipo «fábrica».
+- **Campañas pasó a Difusión** en Contestadora, Inversiones, Promociones y el índice; la publicidad vive en Gastos e Inversiones.
+- Antes, en esta misma revisión: Difusión, POS, Clientes, Caja (cheques), Rentabilidad, Ajustes, Inversiones (rentabilidad de la inversión), Encargados (asistencia), Presupuestos (enlace y seguimiento) e Inventario (ubicaciones y toma).
+
+Fabricación, Obras, Alquileres, Actividad, Agenda, Servicios, Rondas e Impuestos se leyeron contra sus commits y no necesitaron cambios de contenido: se volvieron a firmar en el manifiesto.
+
+## Rehecho el 22 de diciembre de 2026: Mercado Libre y Contabilidad con la estética del resto
+
+Las dos presentaciones del 21 de noviembre estaban armadas como documento —texto centrado, tablas y tarjetas de letra chica, sin maquetas— y desentonaban con las otras 26. Se reescribieron sobre el motor y la hoja de estilos de `Caja.html`: título a la izquierda (`grid-split` / `text-block`), párrafos de 20 px y, del otro lado, una maqueta de la pantalla en `glass-panel`.
+
+- **`MercadoLibre.html`** (9 diapositivas). Mercado Libre ya no es una solapa de Ajustes: es un apartado con cuatro solapas (`views/MercadoLibre.vue`), y la presentación las recorre. **Resumen**: los KPI (ventas, facturado, «comisión, envío e impuestos», «te queda») y el panel «Para hacer» de `MarketplaceOverview.vue`. **Publicaciones**: las pestañas Por publicar / Publicados / Excluidos, el colchón, «En revisión», «Solo stock» y los rangos de precio a evitar. **Traer de Mercado Libre**: la cuenta que ya vendía, vincular con un producto o un combo, «Sincronizar esta», las pausadas sin stock. **Ajustes del canal**: el ejemplo de la comisión exacta, que sigue `precio_que_compensa` (11.000 ÷ 0,86 = 12.790,70). Después, combos, descuentos (5 % a menos de 80 %, hasta 14 días, 7 días de precio estable: `domain/discounts.py`) y catálogo; la venta en el libro **con la retención** (SIRTAC, a Percepciones y retenciones sufridas, `ledger_entries.py`), que en noviembre no existía; y las preguntas, con las mismas prohibiciones de `marketplace_answer_problems`. Lo que todavía no hace se volvió a mirar: facturar sola, asentar la liberación de la plata y otros marketplaces siguen sin estar.
+- **`Contabilidad.html`** (7 diapositivas). El contenido seguía vigente; se pasó a maquetas de `AccountingBooks.vue` (las siete solapas, el Diario con el ejemplo de $121.000, la Situación patrimonial con el resultado sin cerrar, Ejercicios con el IPC y el cierre) y se sumó la retención de Mercado Libre entre los orígenes de un asiento. Los permisos del puesto «Contador» salen de `rolePermissions.js` (`accounting` lectura y escritura, `finances` y `billing` solo lectura).
+
+Las cuentas de las maquetas se recalcularon: el asiento de Mercado Libre (12.790,70 − 2.790,70 − 1.350,00 − 127,91 = 8.522,09 en Deudores) y la Situación patrimonial (Activo 5.420.000 = Pasivo 1.870.000 + PN 3.550.000, y lo mismo en el comparativo).
+
+Se midieron con Chromium headless: a 1440 × 860 ninguna diapositiva pasa de 780 px, y a 375 px de ancho no hay desborde lateral. En `revision-proyecto.json` las dos presentaciones apuntan a las fuentes que se leyeron este día, con su huella nueva. Se sacaron `intake.py` y la ruta vieja de `MarketplaceListingsPanel.vue` en `features/settings`. Los docs de Mercado Libre conservan la huella de noviembre porque no se releyeron enteros. El resto de la sede **no** se revisó en esta pasada.
+
 ## Alcance
 
 Esta carpeta es una presentación HTML, no una copia ejecutable de la aplicación Vue. Los ejemplos visuales contienen datos ficticios y no reproducen píxel por píxel la interfaz actual. No conectan con APIs, no cobran ni emiten comprobantes. Las prestaciones descritas se revisaron contra el código local; la disponibilidad en una instalación depende de permisos, configuración e integraciones.
@@ -87,7 +116,7 @@ Rutas relativas a la raíz de CompanyManager. Se nombra la fuente principal; el 
 | [Gastos e Inversiones](Inversiones.html) | `frontend/src/modules/workspaces/branch/views/Investments.vue` |
 | [Impuestos](Impuestos.html) | `frontend/src/modules/workspaces/branch/views/TaxBooks.vue` |
 | [Contabilidad](Contabilidad.html) | `frontend/src/modules/workspaces/branch/views/AccountingBooks.vue` |
-| [Mercado Libre](MercadoLibre.html) | `frontend/src/modules/features/settings/components/MarketplaceListingsPanel.vue` |
+| [Mercado Libre](MercadoLibre.html) | `frontend/src/modules/workspaces/branch/views/MercadoLibre.vue` |
 | [Actividad](Actividad.html) | `frontend/src/modules/workspaces/branch/views/Activity.vue` |
 | [Campañas](Campanas.html) | `frontend/src/modules/workspaces/brand/views/Campaigns.vue` |
 | [Contestadora](Contestadora.html) | `frontend/src/modules/workspaces/brand/components/campaigns/AutoResponderPanel.vue` |

@@ -424,7 +424,7 @@
                 <h3 style="color: var(--kpi-green);">De WhatsApp a la Caja en 1 Segundo</h3>
                 <h2>Pegar Pedido (Portapapeles)</h2>
                 <p>El cliente manda el pedido por WhatsApp usando el formato de la tienda online. El cajero <strong>copia el mensaje y presiona "Pegar pedido"</strong> en el POS.</p>
-                <p>El sistema lee el texto en crudo, reconoce los ítems por nombre, arma el ticket al instante y completa las notas del pedido (aclaraciones, dirección, entrega).</p>
+                <p>El sistema lee el texto en crudo, reconoce los ítems por nombre —también los combos—, arma el ticket al instante y completa las notas del pedido (aclaraciones, dirección, entrega).</p>
             </div>
             
             <div class="visual-block magic-flow" style="max-width: 1200px; margin: 0 auto; width: 100%; align-items: flex-start;">
@@ -824,6 +824,51 @@
     </div>
 
     <!-- SLIDE 6: PRESUPUESTOS, ENLACES Y GUARDAS -->
+    <div class="slide">
+        <div class="glow-blue" style="top: -200px; left: -200px;"></div>
+        <div class="slide-content-wide grid-split" style="gap: 40px;">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-green);">El Paso 2 del Cobro</h3>
+                <h2>Descuentos, Vales y Quién Vendió</h2>
+                <p>El cupón de la tienda, el vale de regalo y los puntos del cliente se usan también en el mostrador. El descuento <strong>se reparte entre los renglones</strong>, así que la factura sale con los precios netos.</p>
+                <p>Debajo del cliente se elige el <strong>vendedor</strong>, que puede no ser quien cobra, y la venta se puede compartir entre dos. Con eso se calcula su comisión en la nómina.</p>
+                <p>Si algo lleva <strong>número de serie</strong>, aparece un casillero por unidad: la pistola lee uno y salta al siguiente. Así, cuando el aparato vuelve, se sabe si está en garantía.</p>
+            </div>
+            <div class="visual-block glass-panel" style="padding: 0; overflow: hidden; align-items: stretch;">
+                <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 15px;">Cobrar · paso 2</strong><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #60a5fa55; background: #60a5fa1f; color: #60a5fa; white-space: nowrap;">Laura Gómez</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-user-tie" style="color: #60a5fa; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Vendedor</strong>Sofía · compartida con Martín (50%)</div></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-ticket" style="color: #4ade80; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cupón VERANO10</strong>−$ 4.900 repartido en los renglones</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #4ade8055; background: #4ade801f; color: #4ade80; white-space: nowrap;">aplicado</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-gift" style="color: #f472b6; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Vale de regalo</strong>Saldo $ 15.000 · paga una parte</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #f472b655; background: #f472b61f; color: #f472b6; white-space: nowrap;">−$ 15.000</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-star" style="color: #facc15; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Usar 1.200 puntos</strong>Solo con la venta cobrada</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #facc1555; background: #facc151f; color: #facc15; white-space: nowrap;">−$ 1.200</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-barcode" style="color: #fb923c; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Números de serie</strong>Taladro TX-20 · <span style="color: white;">SN 4471-0932</span> · 12 meses de garantía</div></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-money-check" style="color: #94a3b8; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Paga con</strong>Efectivo · transferencia · tarjeta · <strong style="color: white;">cheque o eCheq</strong></div></div>
+                <div style="padding: 13px 16px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.25); display: flex; justify-content: space-between; color: white; font-weight: 800;"><span>Falta cobrar</span><span>$ 27.900</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="glow-blue" style="top: auto; bottom: -200px; left: -200px;"></div>
+        <div class="slide-content-wide grid-split" style="gap: 40px;">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-orange);">Se Cortó Internet</h3>
+                <h2>La Caja Sigue Cobrando</h2>
+                <p>Sin conexión, cada venta queda en una <strong>cola en el dispositivo</strong> y se manda sola cuando vuelve la red. Ninguna se duplica: cada una viaja con su clave fija, y el servidor recuerda las que ya recibió.</p>
+                <p>Lo que no se puede confirmar sin el servidor —un vale, un cupón, puntos, números de serie, un envío o una venta "Pendiente"— queda bloqueado <strong>con aviso</strong>. Si ya estaba cargado, el ticket ofrece quitarlo y recalcula el total.</p>
+                <p>Una venta que al sincronizar ya no cierra (se vendió lo último en otra caja, por ejemplo) entra igual, y el historial de ventas la marca con <strong>"Revisar stock"</strong>.</p>
+            </div>
+            <div class="visual-block glass-panel" style="padding: 0; overflow: hidden; align-items: stretch;">
+                <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; background: rgba(249,115,22,0.12); border-bottom: 1px solid rgba(249,115,22,0.3);"><strong style="color: #fdba74; font-size: 14px;"><i class="fas fa-wifi" style="margin-right: 8px;"></i>Sin conexión</strong><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #fb923c55; background: #fb923c1f; color: #fb923c; white-space: nowrap;">3 ventas en cola</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-money-bill" style="color: #4ade80; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Efectivo</strong>Se cobra y entra a la cola</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #4ade8055; background: #4ade801f; color: #4ade80; white-space: nowrap;">sí</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-building-columns" style="color: #4ade80; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Transferencia anotada · tarjeta en el posnet</strong>Igual que con internet</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #4ade8055; background: #4ade801f; color: #4ade80; white-space: nowrap;">sí</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-money-check" style="color: #4ade80; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cheque</strong>El servidor lo valida al sincronizar</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #4ade8055; background: #4ade801f; color: #4ade80; white-space: nowrap;">sí</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-ticket" style="color: #f87171; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cupón · vale · puntos</strong>Hay que confirmarlos con el servidor</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #f8717155; background: #f871711f; color: #f87171; white-space: nowrap;">bloqueado</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-truck-fast" style="color: #f87171; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Envío · venta Pendiente</strong>Una venta sin conexión nunca reserva stock</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #f8717155; background: #f871711f; color: #f87171; white-space: nowrap;">bloqueado</span></div>
+                <div style="padding: 13px 16px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.25); font-size: 12px; color: #94a3b8;"><i class="fas fa-rotate" style="color: #4ade80; margin-right: 6px;"></i>Cada 15 segundos prueba si el servidor contesta, y al volver manda la cola.</div>
+            </div>
+        </div>
+    </div>
+
     <div class="slide">
         <div class="glow-green" style="left: 50%; transform: translateX(-50%); top: -300px;"></div>
         <div class="slide-content-wide grid-split" style="gap: 60px;">

@@ -394,11 +394,11 @@
                     <div class="dash-head">
                         <div class="dash-ico" style="color: #c4b5fd;"><i class="fas fa-industry"></i></div>
                         <div style="text-align:left;">
-                            <h4>Fábrica</h4>
-                            <span class="dash-cond">type === 'factory'</span>
+                            <h4>Con insumos</h4>
+                            <span class="dash-cond">trabaja con insumos</span>
                         </div>
                     </div>
-                    <p>Una planta no vende en mostrador: produce y despacha. El tipo del espacio gana sobre el rol, así que ahí no se pregunta nada más.</p>
+                    <p>Una sede que trabaja con insumos arranca en producción y despachos. No es otro tipo de espacio: es una sucursal con ese perfil prendido, y el perfil gana sobre el rol.</p>
                 </div>
             </div>
 
@@ -430,7 +430,7 @@
                         <i class="fas fa-wallet kpi-icon-bg" style="color: #22c55e;"></i>
                         <div class="kpi-content">
                             <div class="kpi-header">
-                                <span class="kpi-title">Balance en Caja</span>
+                                <span class="kpi-title">Neto</span>
                                 <div class="kpi-icon-sm" style="background: rgba(34,197,94,0.125); color: #22c55e;"><i class="fas fa-wallet"></i></div>
                             </div>
                             <div class="kpi-value">$ 214.450</div>
@@ -533,7 +533,7 @@
                         </div>
                     </div>
                     <div class="edit-kpis">
-                        <div class="edit-kpi"><i class="fas fa-wallet" style="color:#22c55e;"></i> Balance en Caja<span class="edit-ctrl"><span><i class="fas fa-chevron-left"></i></span><span><i class="fas fa-chevron-right"></i></span><span class="rm"><i class="fas fa-times"></i></span></span></div>
+                        <div class="edit-kpi"><i class="fas fa-wallet" style="color:#22c55e;"></i> Neto<span class="edit-ctrl"><span><i class="fas fa-chevron-left"></i></span><span><i class="fas fa-chevron-right"></i></span><span class="rm"><i class="fas fa-times"></i></span></span></div>
                         <div class="edit-kpi dragging"><i class="fas fa-users" style="color:#a855f7;"></i> Clientes<span class="edit-ctrl"><span><i class="fas fa-chevron-left"></i></span><span><i class="fas fa-chevron-right"></i></span><span class="rm"><i class="fas fa-times"></i></span></span></div>
                         <div class="edit-kpi"><i class="fas fa-file-invoice-dollar" style="color:#06b6d4;"></i> Facturación<span class="edit-ctrl"><span><i class="fas fa-chevron-left"></i></span><span><i class="fas fa-chevron-right"></i></span><span class="rm"><i class="fas fa-times"></i></span></span></div>
                         <div class="edit-kpi hidden-kpi"><i class="fas fa-plus" style="color:#64748b;"></i> Ocupación</div>
@@ -552,7 +552,7 @@
                     <div class="preset-row">
                         <div class="preset">
                             <strong>Negocio de productos</strong>
-                            <div class="chips"><span>Caja</span><span>Facturación</span><span>Clientes</span><span>Personal</span><span>Ventas</span></div>
+                            <div class="chips"><span>Neto</span><span>Facturación</span><span>Clientes</span><span>Personal</span><span>Ventas</span></div>
                         </div>
                         <div class="preset">
                             <strong>Negocio de servicios</strong>
@@ -562,7 +562,7 @@
 
                     <div class="note purple" style="margin-top: 14px;">
                         <i class="fas fa-wand-magic-sparkles"></i>
-                        <span>Un espacio de <b>servicios</b> no arranca igual: cambian los KPIs, cambian los accesos —Servicios, Turnos, Campañas, Inversiones, Contestadora— y hasta se cae la sección de Rendimiento, porque ahí lo que importa es la agenda.</span>
+                        <span>Un espacio de <b>servicios</b> no arranca igual: cambian los KPIs, cambian los accesos —Servicios, Turnos, Difusión, Inversiones, Contestadora— y hasta se cae la sección de Rendimiento, porque ahí lo que importa es la agenda.</span>
                     </div>
                 </div>
             </div>
@@ -765,7 +765,7 @@
 
             <div class="note" style="margin-top: 20px;">
                 <i class="fas fa-plus"></i>
-                <span>El catálogo completo tiene <b>más accesos de los que se muestran</b> —Servicios, Clientes, Personal, Inventario, Proveedores, Promociones, Envíos, Inversiones, Campañas, Contestadora, la red de la marca, producción y despacho—. El inicio arranca con un conjunto y el resto se suma desde el modo edición.</span>
+                <span>El catálogo completo tiene <b>más accesos de los que se muestran</b> —Servicios, Clientes, Personal, Inventario, Proveedores, Promociones, Envíos, Inversiones, Difusión, Contestadora, la red de la marca, producción y despacho—. El inicio arranca con un conjunto y el resto se suma desde el modo edición.</span>
             </div>
         </div>
     </div>
@@ -798,7 +798,7 @@
                         <div class="shortcut-item"><span class="shortcut-desc">Ir al Catálogo de Productos</span><div class="keys-group"><span class="key">A</span><span class="key accent-blue">C</span></div></div>
                         <div class="shortcut-item"><span class="shortcut-desc">Volver al Inicio (Dashboard)</span><div class="keys-group"><span class="key">A</span><span class="key accent-blue">H</span></div></div>
                         <div class="shortcut-item"><span class="shortcut-desc">Ver Historial de Ventas</span><div class="keys-group"><span class="key">A</span><span class="key accent-orange">V</span></div></div>
-                        <div class="shortcut-item"><span class="shortcut-desc">Abrir Campañas y WhatsApp</span><div class="keys-group"><span class="key">A</span><span class="key accent-blue">W</span></div></div>
+                        <div class="shortcut-item"><span class="shortcut-desc">Abrir Difusión</span><div class="keys-group"><span class="key">A</span><span class="key accent-blue">W</span></div></div>
                         <div class="shortcut-item"><span class="shortcut-desc">Abrir Tienda en nueva pestaña</span><div class="keys-group"><span class="key">A</span><span class="key accent-purple">T</span></div></div>
                         <div class="shortcut-item"><span class="shortcut-desc">Reabrir la presentación de bienvenida</span><div class="keys-group"><span class="key">A</span><span class="key">-</span></div></div>
                     </div>

@@ -395,9 +395,9 @@
         <div class="glow-blue" style="left: 50%; transform: translateX(-50%); top: -300px;"></div>
         <div class="slide-content-wide">
             <div class="text-block" style="text-align: center; margin-bottom: 22px; max-width: 1060px; margin-left: auto; margin-right: auto;">
-                <h3 style="color: var(--kpi-blue);">Cuatro Preguntas</h3>
+                <h3 style="color: var(--kpi-blue);">Cinco Preguntas</h3>
                 <h2>El Tablero de Finanzas</h2>
-                <p>Cada solapa lleva escrito abajo qué contesta. Y lo que no se usa todos los días —conciliar, exportar un informe, o la guía del recorrido del dinero— vive en <strong>Más</strong>, fuera del camino.</p>
+                <p>Cada solapa lleva escrito abajo qué contesta. Lo que no se usa todos los días —registrar un gasto, conciliar, comparar las ventas descontando la inflación, exportar un informe o la guía del recorrido del dinero— vive en <strong>Más</strong>, fuera del camino. La tarjeta <strong>Margen</strong> es el margen bruto, ya descontado el costo de lo vendido, y lleva al desglose de Rentabilidad.</p>
             </div>
 
             <div class="visual-block" style="width: 100%;">
@@ -416,7 +416,7 @@
                     </div>
                     <div class="kpi-card kpi-emerald">
                         <div class="kpi-header"><small>Margen</small><i class="fas fa-percentage kpi-icon"></i></div>
-                        <div class="kpi-val">77.9%</div>
+                        <div class="kpi-val">41.2%</div>
                     </div>
                 </div>
 
@@ -426,16 +426,24 @@
                         <div class="tab-btn"><i class="fas fa-arrow-right-arrow-left"></i><span><strong>Movimientos</strong><small>Ingresos y gastos</small></span></div>
                         <div class="tab-btn"><i class="fas fa-clock"></i><span><strong>Deudas</strong><small>Por cobrar y por pagar</small></span></div>
                         <div class="tab-btn"><i class="fas fa-building-columns"></i><span><strong>Caja y bancos</strong><small>Dónde está el dinero</small></span></div>
+                        <div class="tab-btn"><i class="fas fa-money-check"></i><span><strong>Cheques</strong><small>Valores con fecha</small></span></div>
                     </div>
 
                     <div class="tabs-right">
-                        <div class="toolbar-btn btn-expense"><i class="fas fa-plus-circle"></i> Registrar gasto</div>
-                        <div class="toolbar-btn"><i class="far fa-calendar-alt"></i> 01/09 – 30/09</div>
+                                                <div class="toolbar-btn"><i class="far fa-calendar-alt"></i> 01/09 – 30/09</div>
                         <div class="toolbar-btn"><i class="fas fa-ellipsis"></i> Más</div>
                     </div>
                 </div>
 
                 <div class="more-menu">
+                    <div class="more-item">
+                        <i class="fas fa-plus-circle"></i>
+                        <div><strong>Registrar gasto</strong><small>Cargar un comprobante o una obligación</small></div>
+                    </div>
+                    <div class="more-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div><strong>Ventas reales y precios</strong><small>Comparar ventas descontando inflación</small></div>
+                    </div>
                     <div class="more-item">
                         <i class="fas fa-link"></i>
                         <div><strong>Conciliar cuentas</strong><small>Revisar diferencias</small></div>
@@ -826,10 +834,34 @@
                 <h3 style="color: var(--kpi-green); text-align: left;">Dónde Está el Dinero</h3>
                 <h2 style="text-align: left;">Caja y Bancos</h2>
                 <p style="text-align: left;">Cajas, bancos, billeteras y <strong>tarjetas de crédito</strong>, cada una con su moneda. Las que no son pesos muestran su saldo nativo y, debajo, cuánto vale al cambio — con cotizaciones que se cargan a mano o se traen del día.</p>
-                <p style="text-align: left;">Desde acá se transfiere entre cuentas, se importa un extracto bancario, se carga el resumen de la tarjeta y se paga.</p>
+                <p style="text-align: left;">Desde acá se transfiere entre cuentas, se importa un extracto bancario —el impuesto a los débitos y créditos se reconoce solo y su parte computable queda aparte, como pago a cuenta de Ganancias—, se carga el resumen de la tarjeta y se paga.</p>
                 <p style="text-align: left;">La tarjeta es una cuenta como cualquier otra, pero con saldo negativo. Por eso su deuda va aparte del total: <strong>no es plata, es deuda</strong>.</p>
             </div>
 
+        </div>
+    </div>
+
+    <!-- SLIDE: CHEQUES -->
+    <div class="slide">
+        <div class="glow-blue"></div>
+        <div class="slide-content-wide grid-split">
+            <div class="text-block">
+                <h3 style="color: var(--kpi-blue);">Valores con Fecha</h3>
+                <h2>Cheques y eCheqs</h2>
+                <p>Un cheque no es plata: es un valor con fecha. El que <strong>paga un cliente</strong> le cancela la deuda y queda en cartera, sin contar como disponible, hasta que se deposita y se acredita, se endosa a un proveedor o se rechaza, y ahí el cliente vuelve a deber.</p>
+                <p>El que <strong>emite la sede</strong> cancela la deuda con el proveedor y queda como pasivo hasta que el banco lo debita en su fecha.</p>
+                <p>La solapa los ordena por fecha de pago, y cada paso se asienta solo en Contabilidad.</p>
+            </div>
+            <div class="visual-block glass-panel" style="padding: 0; overflow: hidden; align-items: stretch;">
+                <div style="padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;"><strong style="color: white; font-size: 15px;">Cheques</strong><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #f8717155; background: #f871711f; color: #f87171; white-space: nowrap;">1 vencido sin mover</span></div>
+                <div style="padding: 8px 16px; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.06);">A cobrar</div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-money-check" style="color: #4ade80; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">eCheq · Ferretería Sur</strong>Banco Galicia · cobra el 28/12</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #4ade8055; background: #4ade801f; color: #4ade80; white-space: nowrap;">$ 380.000 · en cartera</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-building-columns" style="color: #60a5fa; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cheque · Juan Pérez</strong>Depositado el 19/12</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #60a5fa55; background: #60a5fa1f; color: #60a5fa; white-space: nowrap;">$ 95.000 · depositado</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-share" style="color: #c084fc; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cheque · Distribuidora Norte</strong>Endosado a Papelera Andes</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #c084fc55; background: #c084fc1f; color: #c084fc; white-space: nowrap;">$ 120.000 · endosado</span></div>
+                <div style="padding: 8px 16px; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.06);">A pagar</div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-pen-to-square" style="color: #fb923c; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Propio · Velas del Sur SRL</strong>Se debita el 05/01</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #fb923c55; background: #fb923c1f; color: #fb923c; white-space: nowrap;">$ 210.000 · emitido</span></div>
+                <div style="display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid rgba(255,255,255,0.05);"><i class="fas fa-triangle-exclamation" style="color: #f87171; width: 18px; text-align: center;"></i><div style="flex: 1; min-width: 0; font-size: 12px; color: #cbd5e1;"><strong style="color: white; font-size: 13px; display: block;">Cheque · Kiosco 9 de Julio</strong>Venció el 15/12 y sigue en cartera</div><span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #f8717155; background: #f871711f; color: #f87171; white-space: nowrap;">$ 48.000 · vencido</span></div>
+            </div>
         </div>
     </div>
 

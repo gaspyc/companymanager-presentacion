@@ -373,7 +373,7 @@
                 </div>
                 <div class="note" style="margin-top: 26px;">
                     <i class="fas fa-circle-info"></i>
-                    <span>Las dos cosas se aplican solas donde se vende: el POS y la tienda pública leen lo mismo. Acá se configuran; <b>la difusión se maneja en Campañas</b>.</span>
+                    <span>Las dos cosas se aplican solas donde se vende: el POS y la tienda pública leen lo mismo. Acá se configuran; <b>los mensajes salen desde Difusión</b>.</span>
                 </div>
             </div>
         </div>
@@ -386,7 +386,7 @@
             <div class="text-block" style="text-align: center; margin-bottom: 22px; max-width: 1040px; margin-left: auto; margin-right: auto;">
                 <h3 style="color: var(--kpi-purple); text-align: center;">El tablero</h3>
                 <h2 style="text-align: center;">Una grilla de tarjetas, y un botón que cambia de nombre</h2>
-                <p style="text-align: center; font-size: 18px;">El interruptor <strong>Activos / Papelera</strong> es el mismo para las dos solapas. El botón principal dice "Crear Combo" o "Nueva Regla" según dónde estés parado.</p>
+                <p style="text-align: center; font-size: 18px;">Tres solapas y <strong>un solo buscador</strong> para las tres; en combos, la flecha del buscador abre <strong>reemplazar texto</strong> en los nombres, de a uno o en todos. El interruptor <strong>Activos / Papelera</strong> vale para combos y eventos, y el botón principal dice "Crear Combo" o "Nueva Regla" según dónde estés parado.</p>
             </div>
 
             <div class="visual-block" style="width: 100%;">
@@ -401,6 +401,7 @@
                     <div class="tabs-container">
                         <span class="tab-btn active"><i class="fas fa-box-open"></i> Combos</span>
                         <span class="tab-btn"><i class="fas fa-tags"></i> Eventos</span>
+                        <span class="tab-btn"><i class="fas fa-link"></i> Comprados juntos</span>
                     </div>
                 </div>
 
@@ -610,6 +611,11 @@
                 <i class="fas fa-shield-halved"></i>
                 <span>Al cobrar, el servidor revisa la selección: <b>cada producto elegido tiene que encajar en alguna regla</b> y <b>cada regla tiene que llegar a su cantidad</b>. Si no, corta con "Faltan productos para completar el combo" en vez de vender un paquete incompleto al precio del paquete.</span>
             </div>
+
+            <div class="note" style="margin-top: 10px;">
+                <i class="fas fa-shuffle"></i>
+                <span>Un combo abierto también puede armarse en modo <b>Surtido</b>: nadie elige, el servidor arma el paquete al confirmar con lo que tiene stock libre en la sede, priorizando <b>más o menos stock</b> y <b>más o menos vendido</b> según los pesos que se le pongan.</span>
+            </div>
         </div>
     </div>
 
@@ -734,6 +740,44 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6B: COMPRADOS JUNTOS -->
+    <div class="slide">
+        <div class="glow-blue" style="top: -250px; left: -200px;"></div>
+        <div class="slide-content-wide grid-split">
+
+            <div class="visual-block glass-panel" style="align-items: stretch; min-width: 0; padding: 22px; flex-direction: column; display: flex;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                        <div style="flex:1; min-width:140px;"><div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:5px;">Con este producto</div><div style="padding:9px 11px; border-radius:9px; background:rgba(0,0,0,.25); border:1px solid var(--border-glass); font-size:13px; color:white;">Difusor Aromático Vainilla</div></div>
+                        <div style="flex:1; min-width:140px;"><div style="font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); margin-bottom:5px;">Este otro</div><div style="padding:9px 11px; border-radius:9px; background:rgba(0,0,0,.25); border:1px solid var(--border-glass); font-size:13px; color:white;">Recarga Vainilla 250 ml</div></div>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px; font-size:13px; color:#cbd5e1;">
+                        <span style="padding:8px 11px; border-radius:9px; background:rgba(0,0,0,.25); border:1px solid var(--border-glass);">Sugerirlo <i class="fas fa-chevron-down" style="font-size:10px; margin-left:4px;"></i></span>
+                        <span style="padding:8px 11px; border-radius:9px; background:rgba(0,0,0,.25); border:1px solid var(--border-glass); color:white;">10</span><span>% menos si lo lleva junto</span>
+                        <span style="margin-left:auto; padding:8px 14px; border-radius:9px; background:#d946ef; color:white; font-weight:700;">Guardar</span>
+                    </div>
+                    <h4 style="margin:0 0 10px; font-size:14px; color:white; text-align:left;">Con Difusor Aromático Vainilla</h4>
+                        <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border-glass); border-radius:10px; margin-bottom:8px; font-size:13px; color:#e2e8f0;">
+                            <i class="fas fa-thumbtack" style="color:#f472b6;"></i><span style="flex:1; min-width:0;">Sugerir <strong>Recarga Vainilla 250 ml</strong></span><span style="font-size:11px; font-weight:800; color:#34d399; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.3); padding:3px 8px; border-radius:20px; white-space:nowrap;">−10% llevando los dos</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border-glass); border-radius:10px; margin-bottom:8px; font-size:13px; color:#e2e8f0;">
+                            <i class="fas fa-thumbtack" style="color:#f472b6;"></i><span style="flex:1; min-width:0;">Sugerir <strong>Vela de Soja Vainilla</strong></span><small style="font-size:10px; color:var(--text-muted); white-space:nowrap;">De la marca</small>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--border-glass); border-radius:10px; margin-bottom:8px; font-size:13px; color:#e2e8f0;">
+                            <i class="fas fa-eye-slash" style="color:#94a3b8;"></i><span style="flex:1; min-width:0;">No sugerir <strong>Bolsa de Regalo</strong></span>
+                        </div>
+            </div>
+
+            <div class="text-block" style="padding-left: 40px;">
+                <h3 style="color: var(--kpi-pink, #f472b6); text-align: left;">La Tercera Solapa</h3>
+                <h2 style="text-align: left;">Comprados Juntos</h2>
+                <p style="text-align: left;">"Se suele llevar con" aparece en la ficha del producto y en el carrito de la tienda, y <strong>sale solo del historial de pedidos</strong>: no hay que armar nada para que funcione.</p>
+                <p style="text-align: left;">Esta solapa es para corregirlo: <strong>fijar</strong> una sugerencia que el historial todavía no ve, con un descuento si se llevan los dos, o <strong>sacar</strong> una que no sirve —la bolsa de regalo que todos compran y nadie necesita que se la ofrezcan—.</p>
+                <p style="text-align: left;">Las reglas de la marca bajan a sus sedes y se leen como "De la marca": la sede suma las suyas, pero no las borra.</p>
+            </div>
+
         </div>
     </div>
 

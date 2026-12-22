@@ -632,6 +632,7 @@
                 <h2 style="text-align: left;">Recepción Parcial</h2>
                 <p style="text-align: left;">Confirmar la orden no es lo mismo que recibirla. Cuando llega la mercadería se abre esta ventana, ya cargada con lo que pediste: se corrigen <strong>solo los renglones donde faltó algo</strong>.</p>
                 <p style="text-align: left;">Si falta algo hay dos salidas, y no dan lo mismo: <strong>esperar el resto</strong> deja la compra abierta para anotar el segundo envío, o <strong>cerrarla por lo que llegó</strong> y dar por terminado el pedido.</p>
+                <p style="text-align: left;">El remito o la factura en PDF se <strong>suelta en cualquier lugar de la pantalla</strong> y se abre "Leer un remito" con el archivo elegido. Al recibir, cada renglón puede anotar sus <strong>números de serie</strong> y en qué ubicación del depósito se guarda.</p>
                 <p style="text-align: left;">Y si habías pagado por adelantado, pregunta qué pasa con la plata de lo que no llegó: <strong>queda a favor</strong> del proveedor para la próxima, o <strong>volvió a la caja</strong> de la que salió. Sin esa pregunta, esa plata se perdía en el aire.</p>
             </div>
 
@@ -789,6 +790,68 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SLIDE 6B: COSTOS DE IMPORTACIÓN -->
+    <div class="slide">
+        <div class="glow-blue" style="top: -150px; right: -200px;"></div>
+        <div class="slide-content-wide grid-split">
+
+            <div class="visual-block glass-panel" style="width: 100%; align-items: stretch; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+                <div style="display:flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <span style="font-weight: 700; color: #fff;"><i class="fas fa-ship" style="color: var(--kpi-blue); margin-right: 8px;"></i>Costos de importación · Compra #418</span>
+                    <span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.15); color: #6ee7b7;">Recibida</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px;">
+                    <div style="padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); min-width:0;">
+                        <small style="color: var(--text-muted);">Flete del contenedor</small>
+                        <div style="color:#fff; font-weight:700;">US$ 220 <span style="font-weight:400; color: var(--text-muted); font-size: 12px;">· cotización del día</span></div>
+                        <small style="color: var(--kpi-blue);">Por peso</small>
+                    </div>
+                    <div style="padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); min-width:0;">
+                        <small style="color: var(--text-muted);">Despachante <i class="fas fa-link"></i> gasto cargado</small>
+                        <div style="color:#fff; font-weight:700;">$ 85.000 <span style="font-weight:400; color: var(--text-muted); font-size: 12px;">· sin IVA</span></div>
+                        <small style="color: var(--kpi-blue);">Por valor de cada producto</small>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
+                    <span style="padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,0.18); color: #93c5fd;">Por valor</span>
+                    <span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text-muted);">Por unidades</span>
+                    <span style="padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text-muted);">Partes iguales</span>
+                    <span style="padding: 4px 10px; border-radius: 999px; background: rgba(59,130,246,0.18); color: #93c5fd;">Por peso</span>
+                </div>
+
+                        <div style="display:grid; grid-template-columns: minmax(0,1.6fr) repeat(3, minmax(0,1fr)); gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 13px; align-items: center;">
+                            <strong style="color:#fff; min-width:0;">Perfume Ámbar 100 ml</strong>
+                            <span style="color: var(--text-muted);">$ 10.000</span>
+                            <span style="color: var(--kpi-orange);">+ $ 3.000</span>
+                            <span style="color: #6ee7b7; font-weight: 700;">Puesto: $ 13.000</span>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: minmax(0,1.6fr) repeat(3, minmax(0,1fr)); gap: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 13px; align-items: center;">
+                            <strong style="color:#fff; min-width:0;">Difusor Vainilla</strong>
+                            <span style="color: var(--text-muted);">$ 1.110</span>
+                            <span style="color: var(--kpi-orange);">+ $ 290</span>
+                            <span style="color: #6ee7b7; font-weight: 700;">Puesto: $ 1.400</span>
+                        </div>
+
+                <div style="display:flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px;">
+                    <span style="color: var(--text-muted);">También cubre: <strong style="color:#fff;">#419</strong></span>
+                    <span style="padding: 8px 16px; border-radius: 10px; background: var(--kpi-blue); color: #fff; font-weight: 700;"><i class="fas fa-check"></i> Aplicar</span>
+                </div>
+            </div>
+
+            <div class="text-block" style="padding-left: 40px;">
+                <h3 style="color: var(--kpi-blue); text-align: left;">Lo que Costó de Verdad</h3>
+                <h2 style="text-align: left;">Costos de Importación</h2>
+                <p style="text-align: left;">Un perfume que el proveedor factura a $10.000 y que con flete, despachante y aranceles termina en $13.000 ya no figura a $10.000. Desde el historial, cada compra suma sus costos: un importe en pesos, dólares o euros, o <strong>un gasto ya cargado</strong>, repartido por valor, por unidades, en partes iguales o por peso.</p>
+                <p style="text-align: left;">Se arma como borrador, se ve cuánto le toca a cada renglón y recién al aplicar sube el costo: cada renglón muestra <strong>"Puesto: $X"</strong>. El flete que llega antes que la mercadería espera a que se cierre la compra.</p>
+                <p style="text-align: left;">El precio del proveedor y la contabilidad no se tocan: el gasto ya entró por Gastos. Lo que ya se vendió no se reescribe; entra como <strong>un ajuste aparte</strong> en la rentabilidad del mes en que se aplicó.</p>
             </div>
 
         </div>
